@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Xodimlar hisobi" />
+<meta name="theme-color" content="#111d35" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="description" content="Xodimlar oyligi, avans va hisobotlarini telefon va kompyuterda birgalikda boshqarish." />
+<link rel="manifest" href="manifest.webmanifest?v=14" />
+<link rel="icon" href="icon-192.png" type="image/png" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<title>Xodimlar hisob-kitobi · Cloud V14</title>
+<style>
+:root{--bg:#f3f6fb;--panel:#fff;--ink:#172235;--muted:#718096;--line:#e7ecf3;--navy:#101827;--blue:#3767e8;--blue2:#eaf0ff;--green:#15966a;--greenbg:#e8f7f0;--red:#d44c54;--redbg:#fff0f0;--amber:#b7791f;--amberbg:#fff7e6;--shadow:0 12px 34px rgba(26,42,71,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif;font-size:14px}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}.sidebar{background:var(--navy);color:#fff;padding:26px 18px;display:flex;flex-direction:column;gap:24px}.brand{display:flex;align-items:center;gap:12px;padding:4px 8px}.brandmark{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#5b83ff,#3153bf);display:grid;place-items:center;font-weight:800;font-size:17px;box-shadow:0 8px 20px #2449ae66}.brand h1{font-size:15px;line-height:1.25;margin:0;letter-spacing:.5px}.brand small{display:block;color:#9ba9c0;font-size:10px;letter-spacing:1.3px;margin-top:4px}.navlabel{font-size:10px;color:#77869f;text-transform:uppercase;letter-spacing:1.5px;padding:0 12px;margin-bottom:-12px}.navbtn{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;background:transparent;color:#aab6c9;border-radius:11px;text-align:left;font-weight:600;transition:.2s}.navbtn:hover,.navbtn.active{background:#ffffff13;color:#fff}.navico{width:20px;text-align:center;font-size:17px}.sidebottom{margin-top:auto;border-top:1px solid #ffffff1c;padding:18px 8px 2px;color:#8593a9;font-size:11px;line-height:1.6}.localpill{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:30px;background:#ffffff12;color:#cbd6e6;font-size:11px;margin-top:10px}.dot{width:7px;height:7px;border-radius:50%;background:#35d69b;box-shadow:0 0 0 4px #35d69b20}
+main{padding:28px 34px 44px;max-width:1600px;width:100%;margin:0 auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:27px}.eyebrow{color:var(--blue);font-size:10px;letter-spacing:1.7px;font-weight:800;text-transform:uppercase;margin-bottom:7px}.topbar h2{font-size:27px;margin:0;letter-spacing:-.7px}.sub{color:var(--muted);margin-top:7px}.topactions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.monthbox{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);padding:8px 12px;border-radius:11px;color:var(--muted)}.monthbox input{border:0;outline:0;color:var(--ink);font-weight:700;background:transparent}.btn{padding:10px 14px;border-radius:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.18s}.btn:hover{transform:translateY(-1px);filter:brightness(.98)}.primary{background:var(--blue);color:#fff;box-shadow:0 7px 16px #3767e833}.soft{background:#fff;color:#34435b;border:1px solid var(--line)}.ghost{background:var(--blue2);color:var(--blue)}.danger{background:var(--redbg);color:var(--red)}.sm{padding:7px 10px;font-size:12px;border-radius:8px}.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:22px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px 18px;box-shadow:0 4px 15px #253d6505;min-width:0}.stathead{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;font-weight:600;gap:8px}.staticon{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--blue2);color:var(--blue);font-size:15px}.stat strong{display:block;font-size:23px;margin-top:13px;letter-spacing:-.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stat small{display:block;color:#8a96a8;margin-top:5px;font-size:11px}.stat.green .staticon{background:var(--greenbg);color:var(--green)}.stat.red .staticon{background:var(--redbg);color:var(--red)}.stat.amber .staticon{background:var(--amberbg);color:var(--amber)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:19px 21px;border-bottom:1px solid var(--line)}.panelhead h3{margin:0;font-size:16px}.panelhead p{margin:5px 0 0;color:var(--muted);font-size:12px}.tools{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.search{position:relative}.search input{width:225px;padding:10px 12px 10px 35px;border:1px solid var(--line);border-radius:9px;outline:none;background:#fbfcfe}.search:before{content:'⌕';position:absolute;left:12px;top:7px;font-size:20px;color:#8390a4}.search input:focus,input:focus,select:focus,textarea:focus{border-color:#9bb4ff;box-shadow:0 0 0 3px #3767e817;outline:none}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:890px}th{text-align:left;padding:13px 17px;background:#fbfcfe;color:#8792a4;font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:800;border-bottom:1px solid var(--line);white-space:nowrap}td{padding:15px 17px;border-bottom:1px solid #eef1f6;vertical-align:middle}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#fbfcff}.person{display:flex;align-items:center;gap:11px;min-width:180px}.avatar{width:36px;height:36px;flex:none;border-radius:11px;background:#eaf0ff;color:#3767e8;font-weight:800;display:grid;place-items:center}.pname{font-weight:750;font-size:13px}.phone{font-size:11px;color:#909bad;margin-top:4px}.money{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}.mutemoney{color:#8994a5}.balance{font-weight:800;white-space:nowrap}.balance.plus{color:var(--green)}.balance.minus{color:var(--red)}.balance.zero{color:#78869a}.status{display:inline-flex;padding:6px 9px;border-radius:20px;font-size:10px;font-weight:800;white-space:nowrap}.status.pay{background:var(--greenbg);color:var(--green)}.status.debt{background:var(--redbg);color:var(--red)}.status.done{background:#f0f3f7;color:#69778d}.rowactions{display:flex;gap:6px;white-space:nowrap}.empty{padding:48px 20px;text-align:center;color:var(--muted)}.empty .big{font-size:32px;margin-bottom:10px}.empty strong{display:block;color:var(--ink);font-size:15px;margin-bottom:6px}
+.overlay{position:fixed;inset:0;background:#10182788;display:none;align-items:center;justify-content:center;padding:18px;z-index:50}.overlay.show{display:flex}.modal{background:#fff;width:min(540px,100%);max-height:90vh;overflow:auto;border-radius:18px;box-shadow:0 25px 80px #10182755}.modal.wide{width:min(760px,100%)}.modalhead{display:flex;justify-content:space-between;align-items:flex-start;padding:21px 23px 16px;border-bottom:1px solid var(--line)}.modalhead h3{margin:0;font-size:18px}.modalhead p{margin:6px 0 0;color:var(--muted);font-size:12px}.xbtn{background:#f1f4f8;color:#68758a;width:30px;height:30px;border-radius:9px;font-size:18px}.modalbody{padding:21px 23px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:800;color:#526078}.field input,.field select,.field textarea{width:100%;border:1px solid #dfe5ee;border-radius:9px;padding:11px 12px;color:var(--ink);background:#fff;outline:none}.field textarea{resize:vertical;min-height:75px}.hint{color:#8a96a8;font-size:10px;line-height:1.5}.modalfoot{display:flex;justify-content:flex-end;gap:9px;padding:15px 23px 21px;border-top:1px solid var(--line)}.detailtop{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}.mini{padding:12px;border:1px solid var(--line);border-radius:11px;background:#fbfcfe}.mini span{display:block;color:var(--muted);font-size:10px;margin-bottom:7px}.mini strong{font-size:15px}.historytitle{font-size:13px;font-weight:800;margin:17px 0 10px}.history{border:1px solid var(--line);border-radius:11px;overflow:hidden}.histrow{display:grid;grid-template-columns:80px 1fr 120px 30px;gap:10px;align-items:center;padding:11px 12px;border-bottom:1px solid var(--line);font-size:12px}.histrow:last-child{border-bottom:0}.histdate{color:#8490a2;font-size:11px}.histlabel{font-weight:700}.histtype{font-size:10px;color:var(--muted);margin-top:3px}.histamount{text-align:right;font-weight:800}.histamount.negative{color:var(--red)}.histamount.positive{color:var(--green)}.delmini{background:#fff0f0;color:var(--red);border-radius:7px;width:26px;height:26px}.note{padding:12px 14px;background:#f7f9fc;border-radius:10px;color:#68758a;font-size:11px;line-height:1.6;margin-top:17px}.footerhint{font-size:11px;color:#8793a5;margin-top:14px;text-align:center}.toast{position:fixed;right:22px;bottom:22px;background:#16243a;color:#fff;padding:13px 17px;border-radius:11px;box-shadow:0 10px 30px #10182733;z-index:100;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}.hidden{display:none!important}
+@media(max-width:1120px){.stats{grid-template-columns:repeat(3,1fr)}.app{grid-template-columns:210px 1fr}main{padding:24px}}
+@media(max-width:780px){.app{display:block}.sidebar{padding:12px 14px;flex-direction:row;align-items:center;justify-content:space-between;gap:10px}.brand{padding:0}.brandmark{width:35px;height:35px}.sidebar .navlabel,.sidebottom{display:none}.sidebar nav{display:flex;gap:4px}.navbtn{width:auto;padding:9px 10px;font-size:0}.navico{font-size:17px}.sidebar nav .navbtn span:last-child{display:none}main{padding:20px 14px 35px}.topbar{align-items:flex-start;flex-direction:column}.topactions{width:100%}.monthbox{flex:1}.monthbox input{width:125px}.stats{grid-template-columns:repeat(2,1fr);gap:9px}.stat{padding:13px}.stat strong{font-size:19px}.panelhead{align-items:flex-start;flex-direction:column}.tools,.search,.search input{width:100%}.tools .btn{flex:1}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.detailtop{grid-template-columns:repeat(2,1fr)}.histrow{grid-template-columns:63px 1fr 95px 26px;padding:10px 8px}.topbar h2{font-size:23px}}
+
+.historyfilters{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.historyfilters input,.historyfilters select{border:1px solid var(--line);border-radius:9px;padding:9px 10px;background:#fff;color:var(--ink);min-width:135px;outline:none}.historyfilters input:first-child{min-width:210px}.history-summary{padding:12px 20px;color:var(--muted);font-size:12px;border-bottom:1px solid var(--line);background:#fcfdff}.audit-table{min-width:850px}.audit-table td{font-size:12px}.audit-person{font-weight:750}.audit-sub{color:#8b96a7;font-size:10px;margin-top:4px}.audit-action{display:inline-flex;padding:5px 8px;border-radius:20px;background:#eef2ff;color:#4665c8;font-size:10px;font-weight:800;white-space:nowrap}.audit-action.moneyout{background:var(--amberbg);color:var(--amber)}.audit-action.positive{background:var(--greenbg);color:var(--green)}.audit-action.delete{background:var(--redbg);color:var(--red)}.audit-amount{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}.audit-amount.negative{color:var(--red)}.audit-amount.positive{color:var(--green)}.money-input{font-variant-numeric:tabular-nums;letter-spacing:.2px}.audit-date{white-space:nowrap;font-weight:700}.audit-date small{display:block;color:#8b96a7;font-weight:400;margin-top:4px}
+@media(max-width:780px){.historyfilters{width:100%}.historyfilters input,.historyfilters select,.historyfilters input:first-child{width:100%;min-width:0}.historyfilters .btn{width:100%}}
+
+.reportfilters{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.reportfilters select{min-width:240px;border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#fff;color:var(--ink)}
+.reporthead{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:20px 22px;border-bottom:1px solid var(--line)}.reportperson{display:flex;align-items:center;gap:13px}.reportavatar{width:48px;height:48px;border-radius:15px;background:var(--blue2);color:var(--blue);display:grid;place-items:center;font-weight:850;font-size:17px}.reportperson h3{margin:0;font-size:18px}.reportperson p{margin:5px 0 0;color:var(--muted);font-size:12px}.reportstats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding:18px 20px}.reportstat{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fbfcfe;min-width:0}.reportstat span{display:block;color:var(--muted);font-size:10px;font-weight:700;margin-bottom:8px}.reportstat strong{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.reportsectiontitle{font-size:13px;font-weight:800;margin:12px 20px}.report-table{min-width:760px}.report-table td{font-size:12px}.report-bottom{padding:14px 20px;color:var(--muted);font-size:11px;border-top:1px solid var(--line)}.print-only{display:none}
+@media(max-width:780px){.reportfilters{width:100%}.reportfilters select,.reportfilters .btn{width:100%}.reportstats{grid-template-columns:repeat(2,minmax(0,1fr));padding:13px}.reportstat strong{font-size:14px}}
+@page{size:A4 portrait;margin:12mm}@media print{body{background:#fff}.sidebar,.topbar,.stats,#dashboardPanel,#historyPanel,.footerhint,.no-print,.overlay,.toast{display:none!important}.app{display:block}main{padding:0;max-width:none}.print-only{display:block!important}.panel{box-shadow:none;border:0}.reporthead{padding:0 0 14px}.reportstats{padding:14px 0;grid-template-columns:repeat(5,1fr)}.report-bottom{padding:12px 0}.report-table{min-width:0}.report-table th,.report-table td{padding:8px 6px;font-size:10px}}
+
+/* PREMIUM UI PATCH v5 */
+:root{--bg:#f2f5fb;--panel:#fff;--ink:#152238;--muted:#6f7d93;--line:#e4eaf3;--navy:#0d1729;--blue:#315fe8;--blue2:#edf2ff;--green:#0d9668;--red:#d64550;--shadow:0 16px 42px rgba(22,39,70,.075)}
+body{background:radial-gradient(ellipse at 88% 0%,#dce7ff66 0,transparent 34%),var(--bg);letter-spacing:.03px}
+.app{grid-template-columns:260px minmax(0,1fr)}
+.sidebar{position:sticky;top:0;height:100vh;background:linear-gradient(165deg,#14223b 0%,#0b1425 70%,#101b30 100%);box-shadow:10px 0 35px #10182712}
+.brandmark{background:linear-gradient(145deg,#7c9bff,#3155d5);box-shadow:0 9px 24px #315fe855}
+.navbtn{padding:13px 14px;border:1px solid transparent}
+.navbtn.active{background:linear-gradient(100deg,#ffffff1e,#ffffff0a);border-color:#ffffff17;box-shadow:inset 3px 0 #83a1ff;color:#fff}
+.navbtn:hover{transform:translateX(2px)}
+main{padding:32px clamp(20px,3vw,48px) 52px;max-width:1740px}
+.topbar{align-items:flex-start;margin-bottom:25px}
+.topbar h2{font-size:30px;font-weight:800;letter-spacing:-1px}
+.eyebrow{letter-spacing:2px}
+.monthbox,.btn{min-height:40px;box-shadow:0 3px 12px #24395b08}
+.btn{border:1px solid transparent}
+.btn.primary{background:linear-gradient(135deg,#4776ff,#2b55db);box-shadow:0 9px 20px #3767e82b}
+.btn.soft{border-color:#e5eaf2;background:#fff}
+.btn.danger{background:#fff0f1;border-color:#ffe0e2}
+.btn:hover{box-shadow:0 8px 18px #182f5716;transform:translateY(-2px)}
+.stats{gap:16px;margin-bottom:24px}
+.stat{border-radius:17px;padding:19px;border-color:#e6ebf3;box-shadow:0 7px 24px #1b31500a;transition:transform .2s,box-shadow .2s}
+.stat:hover{transform:translateY(-3px);box-shadow:0 15px 30px #1b315015}
+.stat strong{font-size:clamp(18px,1.55vw,25px);letter-spacing:-.7px}
+.staticon{border-radius:11px}
+.panel{border-radius:18px;box-shadow:0 12px 34px rgba(26,42,71,.065);border-color:#e5eaf2}
+.panelhead{padding:21px 23px}
+.panelhead h3{font-size:16px;letter-spacing:-.2px}
+th{background:#f7f9fd;color:#687891;letter-spacing:.8px}
+td{padding:16px 17px}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:#f6f8ff}
+.avatar{border-radius:12px;background:linear-gradient(140deg,#edf2ff,#dfe8ff);box-shadow:inset 0 0 0 1px #d4e0ff}
+.pname{font-size:13px;letter-spacing:.05px}
+.rowactions{gap:5px}
+.rowactions .btn{padding:7px 9px;font-size:11px}
+.overlay{backdrop-filter:blur(7px);background:#0d1729a8}
+.modal{border:1px solid #ffffffd9;border-radius:20px;box-shadow:0 28px 90px #07122555;animation:modalEnter .18s ease-out}
+@keyframes modalEnter{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.modalhead{padding:22px 24px 17px}
+.modalbody{padding:23px 24px}
+.modalfoot{padding:16px 24px 22px}
+.xbtn{font-size:22px;line-height:1;border:1px solid #e5eaf1;transition:.15s}
+.xbtn:hover{background:#ffecee;color:#c53240;border-color:#ffd2d7}
+.field input,.field select,.field textarea{border-radius:11px;min-height:42px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#9db4ff;box-shadow:0 0 0 4px #3767e815}
+.toast{border:1px solid #ffffff20;box-shadow:0 14px 35px #10182735}
+.localpill{border:1px solid #ffffff12}
+@media(max-width:1120px){.app{grid-template-columns:220px minmax(0,1fr)}main{padding:25px 20px 40px}}
+@media(max-width:780px){.sidebar{position:relative;top:auto;height:auto;min-height:0}.topbar h2{font-size:25px}.stats{gap:9px}.stat{padding:13px}.panelhead{align-items:flex-start;flex-direction:column}.rowactions{flex-wrap:wrap}}
+
+
+/* PREMIUM LAN WORKSPACE v8 */
+:root{--navy:#101b32;--blue:#3568ef;--blue2:#edf2ff;--bg:#f3f6fc;--green:#0b9465;--red:#d34550;--shadow:0 18px 48px rgba(20,39,76,.085)}
+body{background:radial-gradient(ellipse at 85% -10%,#cddcff 0,transparent 34%),linear-gradient(180deg,#f5f7fc,#eef3fa);min-height:100vh}
+.sidebar{background:linear-gradient(160deg,#172846 0%,#101a2e 58%,#0b1425 100%);box-shadow:14px 0 38px #14234017}
+.brandmark{width:44px;height:44px;border-radius:15px;background:linear-gradient(145deg,#8eacff,#315de2);box-shadow:0 12px 25px #315fe84a}
+.navbtn{min-height:44px}.navbtn.active{background:linear-gradient(110deg,#ffffff20,#ffffff09);border-color:#ffffff18;box-shadow:inset 3px 0 #91adff,0 7px 18px #07122525}
+.topbar{gap:22px}.topbar h2{font-size:clamp(24px,2vw,32px)}
+.monthbox{border:1px solid #e2e8f2;box-shadow:0 5px 18px #18345b09}
+.btn{min-height:40px;transition:transform .16s,box-shadow .16s,background .16s}.btn.primary{background:linear-gradient(135deg,#4d7aff,#2d56de);box-shadow:0 10px 24px #315fe82e}.btn.primary:hover{box-shadow:0 14px 26px #315fe842}.btn.danger{color:#bd3542}
+.stat{position:relative;overflow:hidden;border:1px solid #e3eaf4;box-shadow:0 9px 28px #1e36580b}.stat:after{content:"";position:absolute;right:-26px;bottom:-37px;width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,#eaf0ff88,#f5f7ff00);pointer-events:none}.stat strong{font-variant-numeric:tabular-nums}
+.panel{border:1px solid #e2e9f3;box-shadow:0 15px 44px #19365d0a}
+.rowactions{gap:6px;flex-wrap:nowrap}.rowactions .btn{min-height:32px}.rowactions .btn.danger{padding:6px 8px!important}
+tbody tr:hover{background:#f5f8ff}
+.overlay{z-index:1000;pointer-events:auto;overscroll-behavior:contain}.overlay.show{display:flex!important}.modal{position:relative;z-index:1001;pointer-events:auto;isolation:isolate}.modalhead{background:linear-gradient(180deg,#fff,#fbfcff)}.xbtn{width:36px;height:36px;min-width:36px;border-radius:11px;font-size:24px;display:grid;place-items:center;color:#3c4960;background:#f1f4f9;border:1px solid #e4eaf2;cursor:pointer;touch-action:manipulation}.xbtn:active{transform:scale(.96)}
+.modalfoot .btn{min-width:100px}.modal .note{border:1px solid #e8edf5;background:#f8faff}
+.syncbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 16px;margin:-6px 0 21px;border:1px solid #dce6f8;border-radius:15px;background:linear-gradient(100deg,#eef4ff,#fff 65%);box-shadow:0 8px 22px #23447b08}.syncleft{display:flex;align-items:center;gap:11px;min-width:0}.syncicon{width:37px;height:37px;border-radius:12px;background:#dfe9ff;color:#315fe8;display:grid;place-items:center;font-size:18px;flex:none}.syncinfo strong{display:block;font-size:12px;color:#203452}.syncinfo small{display:block;font-size:10px;color:#73829b;margin-top:3px}.syncstate{font-size:10px;font-weight:800;color:#0b9465;display:inline-flex;align-items:center;gap:6px;margin-top:4px}.syncstate:before{content:"";width:6px;height:6px;border-radius:50%;background:#0bba7d;box-shadow:0 0 0 4px #0bba7d18}.syncstate.offline{color:#b7791f}.syncstate.offline:before{background:#d99b2b;box-shadow:0 0 0 4px #d99b2b20}.sharelink{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:11px 12px;border:1px solid #e2e9f4;border-radius:12px;background:#f8faff;margin:9px 0}.sharelink code{font-size:13px;word-break:break-all;color:#1d3d83;flex:1}.sharelink button{flex:none}.sharesteps{display:grid;gap:10px;margin-top:13px}.sharestep{display:flex;gap:10px;align-items:flex-start;padding:10px 11px;border-radius:11px;background:#f8faff;border:1px solid #edf1f7}.sharestep b{width:23px;height:23px;display:grid;place-items:center;background:#e5edff;color:#315fe8;border-radius:8px;flex:none;font-size:11px}.sharestep span{font-size:11px;line-height:1.5;color:#5e6d84}.deletehero{width:48px;height:48px;border-radius:15px;background:#fff0f1;color:#cf3e4b;display:grid;place-items:center;font-size:22px;margin-bottom:14px}.danger-confirm{background:linear-gradient(135deg,#d94d58,#b82e3d);color:#fff;box-shadow:0 10px 20px #d3455033}
+.histactions{display:flex;align-items:center;justify-content:flex-end;gap:5px}.histactions button{width:29px;height:29px;border-radius:8px;background:#f1f4fa;color:#54647e}.histactions button[data-delete-tx]{background:#fff0f1;color:#bf3c47}
+@media(max-width:780px){
+ body{padding-bottom:env(safe-area-inset-bottom)}.app{display:block}.sidebar{position:sticky;top:0;z-index:30;height:auto;min-height:0;padding:10px 12px 9px;flex-direction:column;align-items:stretch;gap:8px;border-radius:0 0 17px 17px}.brand{padding:0 3px}.brandmark{width:34px;height:34px;border-radius:11px}.brand h1{font-size:12px}.brand small{font-size:8px}.sidebar nav{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.navbtn{justify-content:center;padding:9px 5px;min-height:39px;border-radius:10px;font-size:11px}.navico{width:auto;font-size:15px}.sidebar nav .navbtn span:last-child{display:inline;font-size:10px}.sidebottom{display:none}main{padding:17px 12px calc(44px + env(safe-area-inset-bottom));}.topbar{margin-bottom:16px;gap:13px}.topbar h2{font-size:23px}.sub{font-size:12px;line-height:1.4}.topactions{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:7px}.topactions .monthbox{grid-column:1/-1}.topactions .btn{width:100%;padding:8px 7px;font-size:11px;min-height:38px}.monthbox input{width:100%;min-width:0}.syncbar{margin:0 0 14px;padding:10px;align-items:flex-start}.syncbar>.btn{font-size:10px;padding:8px;min-height:34px;white-space:nowrap}.syncinfo strong{font-size:11px}.syncinfo small{font-size:9px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:13px}.stat{padding:12px;border-radius:13px}.stat strong{font-size:16px;margin-top:9px}.stathead{font-size:10px}.staticon{width:25px;height:25px}.panel{border-radius:14px}.panelhead{padding:14px;gap:10px}.panelhead h3{font-size:14px}.panelhead p{font-size:10px;line-height:1.4}.tools{width:100%}.search,.search input{width:100%}.tools .btn{flex:1}.tablewrap{overflow-x:auto}table{min-width:850px}td{padding:12px 10px}.rowactions .btn{font-size:10px!important;padding:6px 7px!important}.reportfilters{width:100%}.reportfilters select,.reportfilters .btn{width:100%}.reporthead{padding:14px}.reportstats{grid-template-columns:repeat(2,minmax(0,1fr));padding:11px;gap:8px}.reportstat{padding:10px}.reportstat strong{font-size:13px}.reportsectiontitle{margin:12px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.modal{width:min(540px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border-radius:18px}.modalhead{padding:17px}.modalbody{padding:17px}.modalfoot{padding:13px 17px 17px;gap:7px}.modalfoot .btn{flex:1;min-width:0}.detailtop{grid-template-columns:repeat(2,1fr)}.histrow{grid-template-columns:62px minmax(0,1fr) 88px 62px;gap:5px;padding:9px 6px}.histamount{font-size:11px}.histactions{gap:3px}.histactions button{width:27px;height:27px}.historyfilters{width:100%}.historyfilters input,.historyfilters select,.historyfilters input:first-child{width:100%;min-width:0}.historyfilters .btn{width:100%}.sharelink{align-items:flex-start}.sharelink code{font-size:12px}.sharelink button{width:100%}.syncleft{gap:8px}.syncicon{width:32px;height:32px}.sharestep span{font-size:10px}
+}
+
+
+/* XODIMLAR HISOBI — PREMIUM V13 */
+:root{--bg:#f2f5fb;--navy:#111d35;--blue:#3868f4;--blue2:#edf2ff;--green:#0c9a70;--red:#d94858;--shadow:0 18px 55px rgba(22,39,72,.09)}
+html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 92% 0%,rgba(86,132,255,.12),transparent 32%),linear-gradient(180deg,#f6f8fc,#eef2f8);min-height:100vh}
+.app{grid-template-columns:248px minmax(0,1fr)}.sidebar{background:linear-gradient(165deg,#1b2d50 0%,#101b31 58%,#0b1426 100%);box-shadow:12px 0 42px rgba(18,35,66,.10);border-right:1px solid rgba(255,255,255,.08)}
+.brandmark{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#83a6ff,#315ce6);box-shadow:0 12px 28px rgba(49,92,230,.34)}
+.navbtn{min-height:46px;border:1px solid transparent}.navbtn:hover{transform:translateX(2px);background:rgba(255,255,255,.08)}.navbtn.active{background:linear-gradient(100deg,rgba(94,135,255,.28),rgba(255,255,255,.06));border-color:rgba(255,255,255,.09);box-shadow:inset 3px 0 #8eacff,0 8px 24px rgba(0,0,0,.10)}
+main{padding:30px clamp(18px,2.4vw,38px) 48px}.topbar{padding:2px 0 18px;border-bottom:1px solid rgba(203,213,228,.55)}.topbar h2{font-size:clamp(25px,2.1vw,34px);font-weight:800;letter-spacing:-1.1px}.eyebrow{letter-spacing:2px}.sub{font-size:13px}
+.btn{min-height:39px;border-radius:11px}.btn.primary{background:linear-gradient(135deg,#4b7cff,#315ce5);box-shadow:0 9px 23px rgba(49,92,229,.23)}.btn.primary:hover{box-shadow:0 13px 28px rgba(49,92,229,.3)}.btn.soft{background:linear-gradient(180deg,#fff,#f8faff);border-color:#e2e8f2}.btn.danger{background:#fff1f2}.monthbox{box-shadow:0 6px 18px rgba(24,43,78,.05);border-color:#e1e7f0}
+.stat{border-radius:17px;background:linear-gradient(180deg,#fff,#fcfdff);box-shadow:0 10px 32px rgba(31,51,84,.055);transition:transform .18s,box-shadow .18s}.stat:hover{transform:translateY(-2px);box-shadow:0 15px 34px rgba(31,51,84,.085)}.stat strong{font-size:clamp(15px,1.35vw,20px);font-weight:800;letter-spacing:-.75px}.staticon{border-radius:10px}
+.panel{border-radius:18px;border-color:#e2e8f1;box-shadow:0 16px 48px rgba(26,45,80,.055)}.panelhead{background:linear-gradient(180deg,#fff,#fcfdff);padding:21px 23px}.panelhead h3{font-size:16px;font-weight:800}.panelhead p{font-size:12px}.search input{border-radius:11px;background:#f9fbff;border-color:#e3e9f3;min-height:39px}.search input:focus{background:#fff}
+th{background:#f7f9fd;color:#71809a;letter-spacing:1.1px}tbody tr{transition:background .14s}tbody tr:hover{background:#f5f8ff}.avatar{background:linear-gradient(145deg,#edf2ff,#dce7ff);box-shadow:inset 0 0 0 1px #d9e4ff}.rowactions .btn{min-height:32px;padding:7px 10px;font-size:11px}.rowactions .btn.danger{border:1px solid #ffe0e4}
+.overlay{z-index:2000;background:rgba(11,21,39,.63);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);overscroll-behavior:contain}.overlay[hidden]{display:none!important}.modal{border:1px solid rgba(255,255,255,.88);border-radius:22px;box-shadow:0 34px 100px rgba(4,14,31,.30);max-height:min(90vh,900px);overflow:auto;overscroll-behavior:contain}.modalhead{position:sticky;top:0;z-index:2;background:linear-gradient(180deg,#fff,#fbfcff);padding:22px 24px 17px}.modalhead h3{font-size:18px;font-weight:850}.modalbody{padding:23px 24px}.modalfoot{position:sticky;bottom:0;z-index:2;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);padding:16px 24px 21px}.xbtn{width:38px;height:38px;min-width:38px;border:1px solid #e4eaf3;border-radius:12px;background:#f2f5fa;color:#47566e;font-size:24px;line-height:1;display:grid;place-items:center;cursor:pointer;touch-action:manipulation}.xbtn:hover{background:#fff0f1;border-color:#ffd9de;color:#bf3445}.xbtn:active{transform:scale(.96)}
+.field input,.field select,.field textarea{border-radius:11px;min-height:44px;border-color:#dfe6f0}.field input:focus,.field select:focus,.field textarea:focus{border-color:#8eabff;box-shadow:0 0 0 4px rgba(56,104,244,.12)}.note{border:1px solid #e8edf5;background:#f8faff;border-radius:12px}.syncbar{border-radius:16px;border:1px solid #dce6f8;background:linear-gradient(105deg,#eef4ff,#fff 70%);box-shadow:0 9px 25px rgba(35,68,123,.045)}.sharelink{background:#f7f9fe;border:1px solid #e1e8f3;border-radius:13px}.deletehero{width:50px;height:50px;border-radius:16px;background:linear-gradient(145deg,#fff0f1,#ffe3e6);box-shadow:inset 0 0 0 1px #ffd9de}
+.toast{border:1px solid rgba(255,255,255,.12);border-radius:13px;box-shadow:0 18px 44px rgba(5,16,36,.28)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(65,111,245,.30);outline-offset:2px}
+body.modal-open{overflow:hidden}
+@media(max-width:1120px){.app{grid-template-columns:220px minmax(0,1fr)}main{padding:24px 20px 40px}.stats{gap:10px}}
+@media(max-width:780px){.app{display:block}.sidebar{position:sticky;top:0;z-index:30;height:auto;min-height:0;padding:10px 12px 9px;flex-direction:column;align-items:stretch;gap:8px;border-radius:0 0 17px 17px}.brand{padding:0 3px}.brandmark{width:36px;height:36px;border-radius:12px}.brand h1{font-size:12px}.brand small{font-size:8px}.sidebar nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.navbtn{justify-content:center;padding:9px 4px;min-height:39px;border-radius:10px;font-size:10px;gap:4px}.navico{width:auto;font-size:15px}.sidebar nav .navbtn span:last-child{display:inline;font-size:10px}.sidebottom{display:none}main{padding:16px 12px calc(48px + env(safe-area-inset-bottom))}.topbar{display:block;margin-bottom:15px;padding-bottom:14px}.topbar h2{font-size:24px}.sub{font-size:11px;line-height:1.45}.topactions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:7px;margin-top:13px}.topactions .monthbox{grid-column:1/-1}.topactions .btn{width:100%;padding:8px 7px;font-size:10px;min-height:37px}.monthbox input{width:100%;min-width:0}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:13px}.stat{padding:12px;border-radius:14px}.stat strong{font-size:clamp(12px,3.6vw,14px);margin-top:9px}.stathead{font-size:9px}.staticon{width:25px;height:25px}.panel{border-radius:15px}.panelhead{padding:13px;gap:10px;align-items:flex-start;flex-direction:column}.panelhead h3{font-size:14px}.panelhead p{font-size:10px;line-height:1.45}.tools{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto}.search,.search input{width:100%}.tools .btn{white-space:nowrap}.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}table{min-width:850px}td{padding:11px 9px}.rowactions{gap:4px}.rowactions .btn{font-size:9px!important;padding:6px 7px!important}.reportfilters{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:7px}.reportfilters select,.reportfilters .btn{width:100%;min-width:0}.reportfilters select{grid-column:1/-1}.reporthead{padding:13px}.reportstats{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;gap:7px}.reportstat{padding:9px}.reportstat strong{font-size:12px}.reportsectiontitle{margin:12px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.modal{width:min(540px,calc(100vw - 20px));max-height:calc(100dvh - 20px);border-radius:18px}.modalhead{padding:16px}.modalbody{padding:16px}.modalfoot{padding:12px 16px calc(15px + env(safe-area-inset-bottom));gap:7px}.modalfoot .btn{flex:1;min-width:0;font-size:11px;padding:9px 8px}.detailtop{grid-template-columns:repeat(2,1fr)}.histrow{grid-template-columns:60px minmax(0,1fr) 78px 58px;gap:5px;padding:9px 6px}.histamount{font-size:10px}.histactions{gap:3px}.histactions button{width:26px;height:26px}.historyfilters{width:100%;display:grid;grid-template-columns:1fr 1fr}.historyfilters input,.historyfilters select,.historyfilters input:first-child{width:100%;min-width:0}.historyfilters .btn{width:100%}.sharelink{align-items:flex-start}.sharelink code{font-size:11px}.sharelink button{width:100%}.syncbar{margin:0 0 13px;padding:10px;align-items:flex-start}.syncbar>.btn{font-size:9px;padding:7px;min-height:33px;white-space:nowrap}.syncinfo strong{font-size:10px}.syncinfo small{font-size:9px}.syncleft{gap:7px}.syncicon{width:30px;height:30px}.sharestep span{font-size:10px}}
+@media(max-width:380px){.sidebar nav .navbtn span:last-child{font-size:9px}.topbar h2{font-size:22px}.topactions .btn{font-size:9px}.stats{gap:6px}.stat{padding:10px}.stat strong{font-size:12px}}
+
+
+/* CLOUD RELEASE: login + secure account shell */
+.login-screen{min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 85% 5%,#b8cbff66 0,transparent 35%),linear-gradient(145deg,#edf2fb,#f8faff 55%,#e8eef8)}
+.login-card{width:min(440px,100%);padding:34px;border:1px solid #ffffffd9;border-radius:26px;background:rgba(255,255,255,.94);box-shadow:0 30px 90px rgba(24,43,78,.14);backdrop-filter:blur(16px)}
+.login-brand{display:flex;align-items:center;gap:13px;margin-bottom:27px}.login-logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#83a6ff,#315ce6);display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px;box-shadow:0 12px 26px #315ce633}.login-brand strong{display:block;font-size:15px;letter-spacing:.2px}.login-brand small{display:block;color:#74829a;font-size:10px;letter-spacing:1.4px;margin-top:4px}.login-card h2{font-size:26px;letter-spacing:-.8px;margin:0 0 8px}.login-card p{margin:0;color:#718096;font-size:13px;line-height:1.6}.login-field{margin-top:22px}.login-field label{display:block;font-weight:750;font-size:12px;margin-bottom:8px}.login-field input{width:100%;min-height:48px;border:1px solid #dfe6f0;border-radius:12px;padding:12px 14px;background:#f9fbff;outline:none}.login-field input:focus{border-color:#8eabff;box-shadow:0 0 0 4px #3767e817;background:#fff}.login-submit{width:100%;min-height:48px;margin-top:15px;border-radius:12px;background:linear-gradient(135deg,#4776ff,#2b55db);color:white;font-weight:800;box-shadow:0 10px 25px #3767e82b}.login-error{margin-top:13px;padding:11px 12px;border-radius:11px;background:#fff0f1;color:#b83245;font-size:12px;line-height:1.5;display:none}.login-foot{margin-top:20px;padding-top:16px;border-top:1px solid #edf0f5;color:#8793a5;font-size:10px;line-height:1.6}
+.cloud-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:30px;background:#ffffff12;color:#cbd6e6;font-size:11px;margin-top:10px;border:1px solid #ffffff12}
+.cloud-dot{width:7px;height:7px;border-radius:50%;background:#35d69b;box-shadow:0 0 0 4px #35d69b20}
+@media(max-width:520px){.login-card{padding:26px 21px;border-radius:21px}.login-card h2{font-size:23px}}
+
+</style>
+</head>
+<body>
+<div class="login-screen" id="loginScreen">
+ <form class="login-card" id="loginForm" onsubmit="login(event)">
+  <div class="login-brand"><div class="login-logo">NH</div><div><strong>XODIMLAR HISOBI</strong><small>SECURE CLOUD WORKSPACE</small></div></div>
+  <h2>Tizimga kirish</h2>
+  <p>Xodimlar va oylik ma’lumotlariga kirish himoyalangan. Davom etish uchun administrator parolini kiriting.</p>
+  <div class="login-field"><label for="loginPassword">Administrator paroli</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Maxfiy parol" required minlength="1" /></div>
+  <button class="login-submit" id="loginSubmit" type="submit">Xavfsiz kirish</button>
+  <div class="login-error" id="loginError" role="alert"></div>
+  <div class="login-foot">HTTPS himoyalangan ulanish · Bulutdagi yagona baza · Telefon va kompyuterda umumiy ma’lumot</div>
+ </form>
+</div>
+<div class="app" id="mainApp" style="display:none">
+ <aside class="sidebar">
+  <div class="brand"><div class="brandmark">NH</div><div><h1>XODIMLAR HISOBI</h1><small>ISH HAQI NAZORATI</small></div></div>
+  <nav>
+   <button class="navbtn active" id="navHome" onclick="setView('home')"><span class="navico">▦</span><span>Hisob-kitob</span></button>
+   <button class="navbtn" id="navEmployees" onclick="setView('employees')"><span class="navico">♙</span><span>Xodimlar</span></button>
+   <button class="navbtn" id="navReports" onclick="setView('reports')"><span class="navico">▤</span><span>Hisobotlar</span></button>
+   <button class="navbtn" id="navHistory" onclick="setView('history')"><span class="navico">◷</span><span>Tarix</span></button>
+  </nav>
+  <div class="sidebottom">Bulutdagi yagona hisob tizimi<br/>Telefon va kompyuter internet orqali bir xil bazada ishlaydi.<div class="cloud-pill"><i class="cloud-dot"></i> SECURE CLOUD SYNC</div></div>
+ </aside>
+ <main>
+  <header class="topbar">
+   <div><div class="eyebrow">BOSHQARUV PANELI</div><h2 id="pageTitle">Oylik hisob-kitobi</h2><div class="sub" id="pageSub">Xodimlarning oyligi, avansi va xarajatlarini nazorat qiling.</div></div>
+   <div class="topactions">
+    <label class="monthbox">▣ <input type="month" id="monthPicker" /></label>
+    <button class="btn soft" id="installBtn" style="display:none" onclick="installApp()">▣ Ilova o‘rnatish</button>
+    <button class="btn soft" onclick="openShareModal()">▣ Telefonni ulash</button>
+    <button class="btn soft" onclick="exportBackup()">⬇ Zaxira nusxa</button>
+    <button class="btn soft" onclick="openModal('importOverlay')">↻ Zaxiradan tiklash</button>
+    <button class="btn soft" onclick="sendMonthlySummaryTelegram()">➤ TG umumiy hisobot</button>
+    <button class="btn primary" onclick="openEmployeeModal()">＋ Xodim qo‘shish</button>
+    <button class="btn soft" onclick="logout()">Chiqish</button>
+   </div>
+  </header>
+  <section class="syncbar" aria-live="polite">
+   <div class="syncleft"><div class="syncicon">⌁</div><div class="syncinfo"><strong>Bitta umumiy bulut bazasi</strong><small id="syncDescription">Telefon va kompyuter istalgan internet tarmog‘ida bir xil ma’lumotni ko‘radi.</small><span class="syncstate offline" id="syncState">Bulutga ulanmoqda…</span></div></div>
+   <button class="btn soft sm" onclick="openShareModal()">Telefonni ulash</button>
+  </section>
+  <section class="stats" id="dashboardStats">
+   <div class="stat"><div class="stathead">Xodimlar soni <span class="staticon">♙</span></div><strong id="sEmployees">0</strong><small>Jami ro‘yxatdagi xodimlar</small></div>
+   <div class="stat"><div class="stathead">Oylik fondi <span class="staticon">▤</span></div><strong id="sPayroll">0 so‘m</strong><small>Tanlangan oy uchun</small></div>
+   <div class="stat amber"><div class="stathead">Oylikdan olingan pul <span class="staticon">↗</span></div><strong id="sAdvance">0 so‘m</strong><small>Xodimlarga berilgan pul</small></div>
+   <div class="stat red"><div class="stathead">Xarajat / ushlanma <span class="staticon">−</span></div><strong id="sExpense">0 so‘m</strong><small>Oylikdan hisoblangan</small></div>
+   <div class="stat green"><div class="stathead">Berilishi kerak <span class="staticon">✓</span></div><strong id="sOwed">0 so‘m</strong><small>Korxona xodimga to‘lashi kerak</small></div>
+  </section>
+  <section class="panel" id="dashboardPanel">
+   <div class="panelhead"><div><h3 id="tableTitle">Xodimlar hisoboti</h3><p id="tableSub">Tanlangan oy bo‘yicha har bir xodimning hisob-kitobi.</p></div><div class="tools"><div class="search"><input id="searchInput" placeholder="Xodimni qidirish..." oninput="render()" /></div><button class="btn soft sm" onclick="exportCSV()">⇩ Excel XLSX</button></div></div>
+   <div class="tablewrap">
+    <table><thead><tr><th>Xodim / lavozim</th><th>Asosiy oylik</th><th>Olingan pul</th><th>Xarajat</th><th>Qo‘shimcha</th><th>Yakuniy hisob</th><th>Holat</th><th>Amallar</th></tr></thead><tbody id="employeeRows"></tbody></table>
+    <div class="empty" id="emptyState"><div class="big">♙</div><strong>Hozircha xodim qo‘shilmagan</strong><div>Birinchi xodimni qo‘shib, hisob-kitobni boshlang.</div><button class="btn primary" style="margin-top:15px" onclick="openEmployeeModal()">＋ Xodim qo‘shish</button></div>
+   </div>
+  </section>
+  <section class="panel" id="reportsPanel" style="display:none;margin-top:4px">
+   <div class="panelhead"><div><h3>Xodimlar bo‘yicha alohida hisobot</h3><p>Har bir ishchining tanlangan oy bo‘yicha oyligi, olgan pullari, sanalari va yakuniy qoldig‘i.</p></div>
+    <div class="reportfilters no-print"><select id="reportEmployee" onchange="renderReports()"><option value="">Xodimni tanlang</option></select><button class="btn soft sm" onclick="exportEmployeeReport()">⇩ Excel</button><button class="btn soft sm" onclick="sendEmployeeReportTelegram()">➤ Telegram</button><button class="btn primary sm" onclick="printEmployeeReport()">⎙ A4 / PDF</button></div>
+   </div>
+   <div id="reportPrintable">
+    <div class="reporthead"><div class="reportperson"><div class="reportavatar" id="reportAvatar">—</div><div><h3 id="reportName">Xodim tanlanmagan</h3><p id="reportMeta">Hisobotni ko‘rish uchun xodimni tanlang.</p></div></div><div class="no-print" style="color:var(--muted);font-size:12px;font-weight:700" id="reportPeriod"></div><div class="print-only" id="printPeriod"></div></div>
+    <div class="reportstats" id="reportStats">
+     <div class="reportstat"><span>Oylik maoshi</span><strong id="rSalary">0 so‘m</strong></div>
+     <div class="reportstat"><span>Oyligidan olgan pul</span><strong id="rAdvance">0 so‘m</strong></div>
+     <div class="reportstat"><span>Xarajat / jarima</span><strong id="rDeductions">0 so‘m</strong></div>
+     <div class="reportstat"><span>Qo‘shimcha ish haqi</span><strong id="rBonus">0 so‘m</strong></div>
+     <div class="reportstat"><span>Yakuniy qoldiq</span><strong id="rBalance">0 so‘m</strong></div>
+    </div>
+    <div class="reportsectiontitle">Shu oy ichidagi barcha hisob yozuvlari</div>
+    <div class="tablewrap"><table class="report-table"><thead><tr><th>№</th><th>Sana</th><th>Yozuv turi</th><th>Izoh</th><th>Summa</th></tr></thead><tbody id="reportRows"></tbody></table><div class="empty" id="reportEmpty" style="display:none;padding:28px"><strong>Bu oy uchun yozuv kiritilmagan</strong><div>Oylik hisoblanadi. Xodimga berilgan pullarni “Hisob-kitob” bo‘limidan kiritishingiz mumkin.</div></div></div>
+    <div class="report-bottom" id="reportFooter">Hisoblash: oylik + qo‘shimcha ish haqi − avans − xarajat − jarima.</div>
+   </div>
+  </section>
+  <section class="panel" id="historyPanel" style="display:none;margin-top:4px">
+   <div class="panelhead"><div><h3>Amallar tarixi</h3><p>Xodimlarga berilgan pullar, o‘zgartirishlar va o‘chirilgan yozuvlar sana-vaqti bilan saqlanadi.</p></div>
+    <div class="historyfilters">
+     <input id="historySearch" placeholder="Xodim yoki izohni qidirish..." oninput="renderHistory()" />
+     <select id="historyTypeFilter" onchange="renderHistory()"><option value="all">Barcha amallar</option><option value="advance">Oylikdan olingan pul</option><option value="expense">Xarajat</option><option value="bonus">Qo‘shimcha ish haqi</option><option value="penalty">Jarima / ushlanma</option><option value="employee">Xodim ma’lumotlari</option></select>
+     <input id="historyFrom" type="date" aria-label="Boshlanish sanasi" onchange="renderHistory()" />
+     <input id="historyTo" type="date" aria-label="Tugash sanasi" onchange="renderHistory()" />
+     <button class="btn soft sm" onclick="clearHistoryFilters()">Tozalash</button>
+    </div>
+   </div>
+   <div class="history-summary" id="historySummary">0 ta amal</div>
+   <div class="tablewrap"><table class="audit-table"><thead><tr><th>Sana / vaqt</th><th>Xodim</th><th>Amal</th><th>Tafsilot</th><th>Summa</th></tr></thead><tbody id="auditRows"></tbody></table>
+    <div class="empty" id="historyEmpty" style="display:none"><div class="big">◷</div><strong>Tarix hozircha bo‘sh</strong><div>Xodimlarga pul yozganingiz yoki ma’lumot o‘zgartirganingizda shu yerda ko‘rinadi.</div></div>
+   </div>
+  </section>
+  <div class="footerhint">Har bir o‘zgarish bulut bazaga saqlanadi. Telefon va kompyuter internet orqali avtomatik sinxronlanadi. Muhim hisobotlardan oldin JSON zaxira nusxasini yuklab oling.</div>
+ </main>
+</div>
+
+<div class="overlay" id="employeeOverlay" hidden onclick="overlayClose(event,'employeeOverlay')"><div class="modal" onclick="event.stopPropagation()"><div class="modalhead"><div><h3 id="employeeModalTitle">Yangi xodim</h3><p>Xodim ma’lumotlarini kiriting.</p></div><button type="button" class="xbtn" data-close-modal="employeeOverlay" onclick="closeModal('employeeOverlay')" aria-label="Yopish">×</button></div><form id="employeeForm" onsubmit="saveEmployee(event)"><div class="modalbody"><div class="formgrid"><div class="field full"><label>F.I.SH. *</label><input id="empName" required maxlength="100" placeholder="Masalan: Aliyev Ali Vali o‘g‘li" /></div><div class="field"><label>Telefon raqami</label><input id="empPhone" maxlength="30" placeholder="+998 __ ___ __ __" /></div><div class="field"><label>Lavozimi *</label><input id="empPosition" required maxlength="80" placeholder="Masalan: Mebel yig‘uvchi" /></div><div class="field"><label>Oylik maoshi (so‘m) *</label><input id="empSalary" class="money-input" type="text" inputmode="numeric" autocomplete="off" required placeholder="Masalan: 5 000 000" /></div><div class="field full"><label>Izoh</label><textarea id="empNote" maxlength="500" placeholder="Ixtiyoriy izoh"></textarea></div></div><div class="hint" style="margin-top:12px">Yangi xodim uchun ism, lavozim va oylik maoshini kiriting. Xodim oy davomida oyligidan pul olsa, uning hisobida “Yozuv qo‘shish” → “Oyligidan oldindan olgan pul” turini tanlang. Bu summa oylikdan avtomatik ayriladi.</div></div><div class="modalfoot"><button type="button" class="btn soft" data-close-modal="employeeOverlay" onclick="closeModal('employeeOverlay')">Bekor qilish</button><button class="btn primary" type="submit">Saqlash</button></div></form></div></div>
+
+<div class="overlay" id="transactionOverlay" hidden onclick="overlayClose(event,'transactionOverlay')"><div class="modal" onclick="event.stopPropagation()"><div class="modalhead"><div><h3 id="transactionModalTitle">Hisobga yozuv qo‘shish</h3><p id="transactionEmployeeLabel">Xodim</p></div><button type="button" class="xbtn" data-close-modal="transactionOverlay" onclick="closeModal('transactionOverlay')" aria-label="Yopish">×</button></div><form id="transactionForm" onsubmit="saveTransaction(event)"><div class="modalbody"><div class="formgrid"><div class="field"><label>Yozuv turi *</label><select id="txType"><option value="advance">Oyligidan oldindan olgan pul (avans)</option><option value="expense">Xarajat — oyligidan hisoblandi</option><option value="bonus">Qo‘shimcha ish haqi</option><option value="penalty">Jarima / ushlanma</option></select></div><div class="field"><label>Sana *</label><input id="txDate" type="date" required /></div><div class="field full"><label>Summa (so‘m) *</label><input id="txAmount" class="money-input" type="text" inputmode="numeric" autocomplete="off" required placeholder="Masalan: 300 000" /></div><div class="field full"><label>Izoh</label><input id="txNote" maxlength="200" placeholder="Masalan: 10-kun avans, yo‘l xarajati..." /></div></div><div class="note">Oylikdan oldindan olingan pul, xarajat va jarima yakuniy oylikdan ayriladi. Qo‘shimcha ish haqi esa yakuniy hisobga qo‘shiladi.</div></div><div class="modalfoot"><button type="button" class="btn soft" data-close-modal="transactionOverlay" onclick="closeModal('transactionOverlay')">Bekor qilish</button><button class="btn primary" type="submit">Saqlash</button></div></form></div></div>
+
+<div class="overlay" id="detailOverlay" hidden onclick="overlayClose(event,'detailOverlay')"><div class="modal wide" onclick="event.stopPropagation()"><div class="modalhead"><div><h3 id="detailName">Xodim</h3><p id="detailContact"></p></div><button type="button" class="xbtn" data-close-modal="detailOverlay" onclick="closeModal('detailOverlay')" aria-label="Yopish">×</button></div><div class="modalbody"><div class="detailtop"><div class="mini"><span>Asosiy oylik</span><strong id="dSalary">0</strong></div><div class="mini"><span>Avans</span><strong id="dAdvance">0</strong></div><div class="mini"><span>Xarajat / ushlanma</span><strong id="dExpense">0</strong></div><div class="mini"><span>Yakuniy hisob</span><strong id="dBalance">0</strong></div></div><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div class="historytitle" style="margin:0">Oylik bo‘yicha yozuvlar</div><button class="btn primary sm" id="detailAddTx">＋ Yozuv qo‘shish</button></div><div class="history" id="historyList" style="margin-top:11px"></div><div class="note">Hisob-kitob formulasi: asosiy oylik + qo‘shimcha ish haqi − avans − xarajat − jarima. Musbat qoldiq — korxona xodimga berishi kerak; manfiy qoldiq — xodim olgan pul oyligidan ko‘p.</div></div><div class="modalfoot"><button class="btn danger" id="detailDelete">Xodimni o‘chirish</button><button class="btn soft" id="detailEdit">✎ Ma’lumotni tahrirlash</button><button type="button" class="btn soft" data-close-modal="detailOverlay" onclick="closeModal('detailOverlay')">Yopish</button></div></div></div>
+
+<div class="overlay" id="importOverlay" hidden onclick="overlayClose(event,'importOverlay')"><div class="modal" onclick="event.stopPropagation()"><div class="modalhead"><div><h3>Zaxira nusxani tiklash</h3><p>Oldin yuklab olingan JSON faylni tanlang.</p></div><button type="button" class="xbtn" data-close-modal="importOverlay" onclick="closeModal('importOverlay')" aria-label="Yopish">×</button></div><div class="modalbody"><div class="field"><label>Zaxira fayli</label><input id="backupFile" type="file" accept=".json,application/json" /></div><div class="note">Tiklash joriy ma’lumotlarni zaxira faylidagi ma’lumotlar bilan almashtiradi. Avval hozirgi ma’lumotlaringizning zaxira nusxasini yuklab olishingiz tavsiya etiladi.</div></div><div class="modalfoot"><button type="button" class="btn soft" data-close-modal="importOverlay" onclick="closeModal('importOverlay')">Bekor qilish</button><button class="btn primary" onclick="importBackup()">Tiklash</button></div></div></div>
+
+<div class="overlay" id="shareOverlay" hidden onclick="overlayClose(event,'shareOverlay')"><div class="modal" onclick="event.stopPropagation()"><div class="modalhead"><div><h3>Telefon yoki boshqa kompyuterni ulash</h3><p>Bir xil Wi-Fi shart emas. Bitta HTTPS manzil hamma qurilmada ishlaydi.</p></div><button type="button" class="xbtn" data-close-modal="shareOverlay" onclick="closeModal('shareOverlay')" aria-label="Yopish">×</button></div><div class="modalbody"><div class="note" style="margin-top:0"><strong>Sayt manzili</strong><div class="sharelink" style="margin-top:10px"><code id="cloudLink">Manzil aniqlanmoqda…</code><button class="btn primary sm" type="button" onclick="copyCloudLink()">Nusxalash</button></div><div class="hint" style="margin-top:9px">Ushbu HTTPS manzilni telefonga Telegram yoki SMS orqali yuboring.</div></div><div class="sharesteps"><div class="sharestep"><b>1</b><span>iPhone’da Safari yoki Android’da Chrome’ni oching va yuqoridagi havolaga kiring.</span></div><div class="sharestep"><b>2</b><span>Administrator paroli bilan tizimga kiring. Telefon va kompyuter bir xil bulut bazasini ishlatadi.</span></div><div class="sharestep"><b>3</b><span>iPhone’da Safari → Share / Ulashish → Add to Home Screen / Bosh ekranga qo‘shish. Android’da Chrome menyusi → Install app / Ilovani o‘rnatish.</span></div></div><div class="note">Telefon va kompyuter boshqa-boshqa Wi-Fi yoki mobil internetda bo‘lsa ham ishlaydi. Yangi yozuvlar markaziy PostgreSQL bazaga saqlanadi va boshqa qurilmada avtomatik yangilanadi.</div></div><div class="modalfoot"><button type="button" class="btn soft" onclick="refreshCloudLink()">↻ Havolani yangilash</button><button type="button" class="btn primary" data-close-modal="shareOverlay" onclick="closeModal('shareOverlay')">Tushunarli</button></div></div></div>
+<div class="overlay" id="deleteEmployeeOverlay" hidden onclick="overlayClose(event,'deleteEmployeeOverlay')"><div class="modal" onclick="event.stopPropagation()"><div class="modalhead"><div><h3>Xodimni o‘chirish</h3><p>Bu amal xodimni faol ro‘yxatdan olib tashlaydi.</p></div><button type="button" class="xbtn" data-close-modal="deleteEmployeeOverlay" onclick="closeModal('deleteEmployeeOverlay')" aria-label="Yopish">×</button></div><div class="modalbody"><div class="deletehero">⌫</div><h3 id="deleteEmployeeName" style="margin:0 0 8px;font-size:17px">Xodim</h3><p id="deleteEmployeeText" style="margin:0;color:var(--muted);font-size:12px;line-height:1.6">Xodim va uning hisob yozuvlari o‘chiriladi.</p><div class="note">O‘chirish amali TARIX bo‘limida qayd etiladi. Faol hisobdan xodimning yozuvlari olib tashlanadi.</div></div><div class="modalfoot"><button type="button" class="btn soft" data-close-modal="deleteEmployeeOverlay" onclick="closeModal('deleteEmployeeOverlay')">Bekor qilish</button><button type="button" class="btn danger-confirm" onclick="confirmDeleteEmployee()">Ha, o‘chirish</button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+let db={employees:[],transactions:[],history:[]};
+let editingEmployeeId=null,editingTransactionId=null,currentEmployeeId=null,detailEmployeeId=null,pendingDeleteEmployeeId=null;
+const $=id=>document.getElementById(id);
+const today=new Date();
+const isoDate=d=>{const x=new Date(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
+$('monthPicker').value=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}`;
+$('txDate').value=isoDate(new Date());
+let serverEnabled=/^https?:$/.test(location.protocol),serverConnected=false,serverRevision=0,serverBusy=false,serverPending=false,forceReplaceNext=false,serverTimer=null,pollTimer=null,authBusy=false,serverRetryDelay=1200,sessionRecoveryDb=null;
+function openModal(id){const el=$(id);if(!el)return;el.hidden=false;el.style.removeProperty('display');el.classList.add('show');document.body.classList.add('modal-open')}
+function closeModal(id){const el=$(id);if(!el)return;el.classList.remove('show');el.hidden=true;el.style.removeProperty('display');if(id==='employeeOverlay')editingEmployeeId=null;if(id==='transactionOverlay'){editingTransactionId=null;currentEmployeeId=null;}if(id==='deleteEmployeeOverlay')pendingDeleteEmployeeId=null;if(id==='importOverlay'){const f=$('backupFile');if(f)f.value='';}if(!document.querySelector('.overlay.show'))document.body.classList.remove('modal-open')}
+function overlayClose(event,id){if(event&&event.target&&event.target.id===id)closeModal(id)}
+document.addEventListener('click',event=>{const target=event.target instanceof Element?event.target:null;const btn=target?.closest('[data-close-modal]');if(btn){event.preventDefault();closeModal(btn.getAttribute('data-close-modal'));}},true);
+window.addEventListener('keydown',event=>{if(event.key==='Escape'){const opened=[...document.querySelectorAll('.overlay.show')];if(opened.length)closeModal(opened[opened.length-1].id)}});
+
+function showLogin(error=''){
+ $('mainApp').style.display='none';$('loginScreen').style.display='grid';
+ const box=$('loginError');if(box){box.textContent=error;box.style.display=error?'block':'none'}
+ if($('loginPassword'))$('loginPassword').focus();
+}
+function enterWorkspace(){
+ $('loginScreen').style.display='none';$('mainApp').style.display='grid';
+ serverEnabled=true;initApp();
+}
+async function bootAuth(){
+ try{
+  const response=await fetch('/api/session',{cache:'no-store',credentials:'same-origin'});
+  if(!response.ok)throw new Error('Kirish xizmatiga ulanib bo‘lmadi. Saytni Netlify orqali deploy qiling.');
+  const result=await response.json();
+  if(result.authenticated)enterWorkspace();else showLogin();
+ }catch(error){showLogin(error.message||'Server bilan bog‘lanib bo‘lmadi. Internetni tekshiring.')}
+}
+async function login(event){
+ event.preventDefault();if(authBusy)return;authBusy=true;
+ const button=$('loginSubmit'),password=$('loginPassword').value;
+ button.disabled=true;button.textContent='Tekshirilmoqda…';
+ try{
+  const response=await fetch('/api/login',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({password})});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(result.error||'Kirish amalga oshmadi.');
+  $('loginPassword').value='';$('loginError').style.display='none';enterWorkspace();
+ }catch(error){showLogin(error.message||'Parol noto‘g‘ri yoki serverga ulanish yo‘q.')}
+ finally{authBusy=false;button.disabled=false;button.textContent='Xavfsiz kirish'}
+}
+async function logout(){
+ if((serverPending||serverBusy)&&!window.confirm('Hali bulutga saqlanmagan o‘zgarish bor. Chiqishni davom ettirasizmi?'))return;
+ try{await fetch('/api/logout',{method:'POST',credentials:'same-origin'})}catch(e){}
+ if(pollTimer){clearInterval(pollTimer);pollTimer=null}
+ $('mainApp').style.display='none';showLogin('Tizimdan xavfsiz chiqildi.');
+}
+function sessionExpired(){if(serverPending||serverBusy)sessionRecoveryDb=JSON.parse(JSON.stringify(db));if(pollTimer){clearInterval(pollTimer);pollTimer=null}showLogin('Xavfsizlik sessiyasi tugadi. Administrator parolini qayta kiriting.')}
+
+function validDB(v){return !!v&&Array.isArray(v.employees)&&Array.isArray(v.transactions)}
+// Cloud versiyada xodimlarning shaxsiy ma’lumoti qurilma diskiga yozilmaydi; asosiy nusxa server bazasida.
+function loadDB(){return false}
+function saveLocalDB(){return true}
+function setSyncStatus(connected,message){serverConnected=!!connected;const state=$('syncState');if(state){state.classList.toggle('offline',!connected);state.textContent=message||(connected?'BULUT BILAN SINXRON':'BULUT BILAN ALOQA YO‘Q')}const desc=$('syncDescription');if(desc)desc.textContent=connected?'Telefon va kompyuterdagi barcha o‘zgarishlar yagona bulut bazasiga saqlanadi.':(serverEnabled?'Bulut serveriga ulanib bo‘lmadi. Internet aloqasini tekshiring.':'Saytni HTTPS manzilda oching va internetga ulaning.')}
+function queueServerSave(){if(!serverEnabled)return;serverPending=true;const state=$('syncState');if(state){state.classList.add('offline');state.textContent='SAQLANMOQDA…'}clearTimeout(serverTimer);serverTimer=setTimeout(flushServerSave,80)}
+function saveDB(){const ok=saveLocalDB();queueServerSave();return ok}
+function mergeDB(a,b){
+ const historyMap=new Map();[...(a?.history||[]),...(b?.history||[])].forEach(h=>historyMap.set(h.id||`${h.action}|${h.employeeId}|${h.timestamp}|${h.description}`,h));
+ const history=[...historyMap.values()].sort((x,y)=>String(y.timestamp||'').localeCompare(String(x.timestamp||''))).slice(0,10000);
+ const latest=(x)=>String(x.updatedAt||x.createdAt||'0000-00-00T00:00:00Z');
+ const mergeRows=(aa,bb)=>{const m=new Map();[...(aa||[]),...(bb||[])].forEach(v=>{if(!v||!v.id)return;const old=m.get(v.id);if(!old||latest(v)>=latest(old))m.set(v.id,v)});return [...m.values()]};
+ let employees=mergeRows(a?.employees,b?.employees),transactions=mergeRows(a?.transactions,b?.transactions);
+ const deletedEmployees=new Map(),deletedTx=new Map();history.forEach(h=>{if(h.action==='employee_deleted'&&h.employeeId){const old=deletedEmployees.get(h.employeeId)||'';if(String(h.timestamp||'')>old)deletedEmployees.set(h.employeeId,String(h.timestamp||''))}if(h.action==='transaction_deleted'&&h.transactionId){const old=deletedTx.get(h.transactionId)||'';if(String(h.timestamp||'')>old)deletedTx.set(h.transactionId,String(h.timestamp||''))}});
+ // Tasdiqlangan o‘chirish tombstone hisoblanadi: eski qurilma keyinroq sinxronlasa ham yozuv qaytmaydi.
+ employees=employees.filter(e=>!deletedEmployees.has(e.id));
+ transactions=transactions.filter(t=>!deletedTx.has(t.id)&&!deletedEmployees.has(t.employeeId));
+ return {employees,transactions,history};
+}
+async function apiGetState(){const response=await fetch('/api/state?ts='+Date.now(),{cache:'no-store',credentials:'same-origin'});if(response.status===401){sessionExpired();throw new Error('Sessiya tugagan')}if(!response.ok)throw new Error('Bulut bazasi holatini olib bo‘lmadi');return await response.json()}
+async function flushServerSave(){
+ if(!serverEnabled||serverBusy||!serverPending)return;
+ serverBusy=true;serverPending=false;
+ try{
+  let completed=false;
+  for(let attempt=0;attempt<5&&!completed;attempt++){
+   const payload={baseRevision:serverRevision,clientId:getClientId(),replaceAll:forceReplaceNext,db:JSON.parse(JSON.stringify(db))};
+   const response=await fetch('/api/state',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify(payload)});
+   if(response.status===401){sessionExpired();throw new Error('Sessiya tugagan')}
+   if(response.status===409){
+    const remote=await response.json();
+    if(!validDB(remote.db))throw new Error('Serverdagi baza tuzilishi noto‘g‘ri');
+    if(!forceReplaceNext)db=mergeDB(db,remote.db);serverRevision=Number(remote.revision)||0;saveLocalDB();renderAfterSync();
+    continue;
+   }
+   if(!response.ok)throw new Error('Serverga saqlash rad etildi ('+response.status+')');
+   const saved=await response.json();serverRevision=Number(saved.revision)||serverRevision+1;completed=true;forceReplaceNext=false;
+   serverRetryDelay=1200;setSyncStatus(true,'BULUTGA SAQLANDI · '+new Date().toLocaleTimeString('uz-UZ',{hour:'2-digit',minute:'2-digit'}));
+  }
+  if(!completed)throw new Error('Bir nechta qurilmadan bir vaqtda o‘zgartirish kiritildi. Qayta uriniladi.');
+ }catch(err){console.warn('Bulutga saqlash:',err);if(String(err?.message||'').includes('Sessiya tugagan')){serverPending=false;}else{serverPending=true;setSyncStatus(false,'BULUTGA SAQLASH KUTILMOQDA')}}
+ finally{serverBusy=false;if(serverPending&&serverEnabled){clearTimeout(serverTimer);serverTimer=setTimeout(flushServerSave,serverRetryDelay);serverRetryDelay=Math.min(20000,serverRetryDelay*2)}}
+}
+function getClientId(){let id='';try{id=localStorage.getItem('xodimlar_client_id')||'';if(!id){id=uid();localStorage.setItem('xodimlar_client_id',id)}}catch(e){id='browser-'+Math.random().toString(36).slice(2)}return id}
+function renderAfterSync(){render();renderHistory();renderReports();if(detailEmployeeId&&$('detailOverlay').classList.contains('show'))renderDetail(detailEmployeeId)}
+async function pollServer(){
+ if(!serverEnabled||serverBusy||serverPending)return;
+ const localBeforeRequest=JSON.stringify(db);
+ try{
+  const statusResponse=await fetch('/api/status?ts='+Date.now(),{cache:'no-store',credentials:'same-origin'});
+  if(statusResponse.status===401){sessionExpired();return}
+  if(!statusResponse.ok)throw new Error('Bulut server holatini olib bo‘lmadi');
+  const status=await statusResponse.json();
+  if(Number(status.revision)>serverRevision){
+   const remote=await apiGetState();
+   // So‘rov davomida foydalanuvchi yangi yozuv qilgan bo‘lsa, uning o‘zgarishini hech qachon bosib ketmaymiz.
+   if(serverBusy||serverPending)return;
+   if(validDB(remote.db)&&Number(remote.revision)>serverRevision){
+    const localChanged=JSON.stringify(db)!==localBeforeRequest;
+    db=localChanged?mergeDB(db,remote.db):remote.db;
+    serverRevision=Number(remote.revision)||serverRevision;
+    saveLocalDB();renderAfterSync();
+    if(localChanged)queueServerSave();
+    else setSyncStatus(true,'BOSHQA QURILMADAN YANGILANDI');
+   }
+  }
+ }catch(e){setSyncStatus(false,'BULUTGA ULANISH YO‘Q')}
+}
+function startServerPolling(){if(serverEnabled&&!pollTimer)pollTimer=setInterval(pollServer,4000)}
+function openShareModal(){openModal('shareOverlay');refreshCloudLink()}
+function refreshCloudLink(){const el=$('cloudLink');if(el)el.textContent=location.origin+'/';}
+async function copyCloudLink(){const url=location.origin+'/';try{await navigator.clipboard.writeText(url);showToast('HTTPS havola nusxalandi.')}catch(e){const el=$('cloudLink');if(el){const range=document.createRange();range.selectNodeContents(el);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range)}showToast('Havolani belgilang va nusxalang.')}}
+async function initApp(){
+ let gotServer=false;
+ const recovery=sessionRecoveryDb;sessionRecoveryDb=null;
+ db={employees:[],transactions:[],history:[]};
+ if(serverEnabled){
+  try{
+   const remote=await apiGetState();serverRevision=Number(remote.revision)||0;
+   if(validDB(remote.db))db={employees:remote.db.employees,transactions:remote.db.transactions,history:Array.isArray(remote.db.history)?remote.db.history:[]};
+   gotServer=true;
+   setSyncStatus(true,'BULUT BAZA BILAN ULANDI');
+  }catch(e){
+   if(String(e?.message||'').includes('Sessiya tugagan'))return;
+   console.warn('Bulut serveri hozircha ulanmagan:',e);
+   setSyncStatus(false,'BULUTGA ULANISH YO‘Q');
+  }
+ }
+ if(recovery&&validDB(recovery)){db=gotServer?mergeDB(recovery,db):recovery;queueServerSave()}
+ db.transactions.forEach(t=>{if(!t.month&&t.date)t.month=String(t.date).slice(0,7)});
+ if(!db.history.length&&(db.transactions.length||db.employees.length)){
+  db.transactions.forEach(t=>{const e=db.employees.find(x=>x.id===t.employeeId);db.history.push({id:uid(),timestamp:t.createdAt||`${t.date||isoDate(today)}T12:00:00`,date:t.date||isoDate(today),employeeId:t.employeeId,employeeName:e?.name||'Noma’lum xodim',position:e?.position||'',action:'transaction_added',type:t.type,amount:Number(t.amount)||0,note:t.note||'',description:'Avvalgi yozuv tarixga qo‘shildi'})});
+  db.employees.filter(e=>e.createdAt).forEach(e=>db.history.push({id:uid(),timestamp:e.createdAt,date:String(e.createdAt).slice(0,10),employeeId:e.id,employeeName:e.name,position:e.position||'',action:'employee_added',type:'employee',amount:Number(e.salary)||0,description:'Avvalgi xodim ro‘yxatda mavjud edi'}));
+ }
+ saveLocalDB();
+ if(serverEnabled&&gotServer&&serverRevision===0){serverPending=true;flushServerSave()}
+ render();renderHistory();renderReports();startServerPolling();
+}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function groupedNumber(n){const v=Math.round(Number(n)||0);return String(Math.abs(v)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+function money(n){const v=Math.round(Number(n)||0);return (v<0?'−':'')+groupedNumber(v)+' so‘m'}
+function shortMoney(n){const v=Math.round(Number(n)||0);return (v<0?'−':'')+groupedNumber(v)}
+function parseMoney(value){const digits=String(value??'').replace(/\D/g,'');return digits?Number(digits):0}
+function formatMoneyInput(input){const raw=input.value;const caret=input.selectionStart??raw.length;const digitsBefore=(raw.slice(0,caret).match(/\d/g)||[]).length;const digits=raw.replace(/\D/g,'');const formatted=digits.replace(/\B(?=(\d{3})+(?!\d))/g,' ');input.value=formatted;const prefix=digits.slice(0,digitsBefore).replace(/\B(?=(\d{3})+(?!\d))/g,' ');const pos=prefix.length;try{input.setSelectionRange(pos,pos)}catch(e){}}
+function recordHistory(entry){db.history.unshift({id:uid(),timestamp:new Date().toISOString(),date:isoDate(new Date()),...entry});if(db.history.length>10000)db.history.length=10000}
+function actionText(item){const map={transaction_added:'Yozuv qo‘shildi',transaction_updated:'Yozuv tahrirlandi',transaction_deleted:'Yozuv o‘chirildi',employee_added:'Xodim qo‘shildi',employee_updated:'Xodim ma’lumoti o‘zgardi',employee_deleted:'Xodim o‘chirildi'};return map[item.action]||'Amal'}
+function transactionTypeText(type){return ({advance:'Oyligidan oldindan olgan pul',expense:'Xarajat — oylikdan',bonus:'Qo‘shimcha ish haqi',penalty:'Jarima / ushlanma',employee:'Xodim ma’lumotlari'})[type]||'Boshqa amal'}
+function month(){return $('monthPicker').value}
+function monthTx(empId){return db.transactions.filter(t=>t.employeeId===empId&&t.month===month())}
+function salaryForMonth(emp,targetMonth=month()){if(Array.isArray(emp.salaryHistory)&&emp.salaryHistory.length){const valid=emp.salaryHistory.filter(x=>x.fromMonth<=targetMonth).sort((a,b)=>a.fromMonth.localeCompare(b.fromMonth));return valid.length?Number(valid[valid.length-1].amount)||0:0}return Number(emp.salary)||0}
+function calc(emp){const tx=monthTx(emp.id);let advance=0,expense=0,bonus=0,penalty=0;tx.forEach(t=>{const a=Number(t.amount)||0;if(t.type==='advance')advance+=a;else if(t.type==='expense')expense+=a;else if(t.type==='bonus')bonus+=a;else if(t.type==='penalty')penalty+=a});const salary=salaryForMonth(emp);const balance=salary+bonus-advance-expense-penalty;return{salary,advance,expense,bonus,penalty,balance,tx}}
+function showToast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.classList.remove('show'),2800)}
+function setView(v){const isHistory=v==='history',isReports=v==='reports';$('navHome').classList.toggle('active',v==='home');$('navEmployees').classList.toggle('active',v==='employees');$('navReports').classList.toggle('active',isReports);$('navHistory').classList.toggle('active',isHistory);$('dashboardStats').style.display=(isHistory||isReports)?'none':'';$('dashboardPanel').style.display=(isHistory||isReports)?'none':'';$('historyPanel').style.display=isHistory?'none':'none';$('reportsPanel').style.display=isReports?'':'none';$('historyPanel').style.display=isHistory?'':'none';$('pageTitle').textContent=isHistory?'Amallar tarixi':isReports?'Xodimlar hisoboti':v==='home'?'Oylik hisob-kitobi':'Xodimlar ro‘yxati';$('pageSub').textContent=isHistory?'Xodimlar bo‘yicha barcha yozuvlar va o‘zgarishlar.':isReports?'Har bir xodimning oylik hisoboti alohida ko‘rinadi va chop etiladi.':v==='home'?'Xodimlarning oyligi, avansi va xarajatlarini nazorat qiling.':'Xodimlar ma’lumotlari va ularning oylik hisoblari.';if(!isHistory&&!isReports){$('tableTitle').textContent=v==='home'?'Xodimlar hisoboti':'Barcha xodimlar';$('tableSub').textContent=v==='home'?'Tanlangan oy bo‘yicha har bir xodimning hisob-kitobi.':'Xodim tanlab, uning oylik hisob-kitobini yuriting.';render()}else if(isHistory)renderHistory();else renderReports()}
+function render(){const m=month();let list=[...db.employees];const q=$('searchInput').value.trim().toLocaleLowerCase('uz');if(q)list=list.filter(e=>(e.name+' '+(e.position||'')+' '+(e.phone||'')).toLocaleLowerCase('uz').includes(q));list.sort((a,b)=>a.name.localeCompare(b.name,'uz'));$('sEmployees').textContent=db.employees.length;let totals={salary:0,advance:0,expense:0,bonus:0,owed:0};db.employees.forEach(e=>{const c=calc(e);totals.salary+=c.salary;totals.advance+=c.advance;totals.expense+=c.expense+c.penalty;totals.bonus+=c.bonus;if(c.balance>0)totals.owed+=c.balance});$('sPayroll').textContent=money(totals.salary);$('sAdvance').textContent=money(totals.advance);$('sExpense').textContent=money(totals.expense);$('sOwed').textContent=money(totals.owed);
+ const tbody=$('employeeRows');tbody.innerHTML='';$('emptyState').classList.toggle('hidden',list.length!==0);if(!list.length&&db.employees.length===0){$('emptyState').classList.remove('hidden')}else if(!list.length){$('emptyState').classList.remove('hidden');$('emptyState').innerHTML='<div class="big">⌕</div><strong>Xodim topilmadi</strong><div>Qidiruv so‘zini o‘zgartirib ko‘ring.</div>'}
+ list.forEach(e=>{const c=calc(e);const status=c.balance>0?'<span class="status pay">BERILADI</span>':c.balance<0?'<span class="status debt">QARZDA</span>':'<span class="status done">HISOB TENG</span>';const tr=document.createElement('tr');tr.innerHTML=`<td><div class="person"><div class="avatar">${escapeHtml(initials(e.name))}</div><div><div class="pname">${escapeHtml(e.name)}</div><div class="phone">${escapeHtml(e.position||'Lavozim kiritilmagan')} · ${escapeHtml(e.phone||'Telefon kiritilmagan')}</div></div></div></td><td class="money">${shortMoney(c.salary)}</td><td class="money mutemoney">${shortMoney(c.advance)}</td><td class="money mutemoney">${shortMoney(c.expense+c.penalty)}</td><td class="money" style="color:var(--green)">${shortMoney(c.bonus)}</td><td class="balance ${c.balance>0?'plus':c.balance<0?'minus':'zero'}">${c.balance<0?'− ':''}${shortMoney(Math.abs(c.balance))}</td><td>${status}</td><td><div class="rowactions"><button class="btn ghost sm" data-act="add" data-id="${e.id}">＋ Yozuv</button><button class="btn soft sm" data-act="detail" data-id="${e.id}">Hisob</button><button class="btn danger sm" data-act="delete" data-id="${e.id}" title="Xodimni o‘chirish">O‘chirish</button></div></td>`;tbody.appendChild(tr)});
+ tbody.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const e=db.employees.find(x=>x.id===b.dataset.id);if(!e)return;if(b.dataset.act==='add')openTransactionModal(e.id);else if(b.dataset.act==='delete')deleteEmployee(e.id);else openDetail(e.id)}));
+}
+function deleteEmployee(id){const e=db.employees.find(x=>x.id===id);if(!e)return;pendingDeleteEmployeeId=id;const related=db.transactions.filter(t=>t.employeeId===id);$('deleteEmployeeName').textContent=e.name;$('deleteEmployeeText').textContent=`${e.position||'Lavozimi ko‘rsatilmagan'} · ${related.length} ta hisob yozuvi. Xodim faol ro‘yxatdan olib tashlanadi.`;openModal('deleteEmployeeOverlay')}
+function confirmDeleteEmployee(){const id=pendingDeleteEmployeeId,e=db.employees.find(x=>x.id===id);if(!e){closeModal('deleteEmployeeOverlay');return}const related=db.transactions.filter(t=>t.employeeId===id);recordHistory({employeeId:e.id,employeeName:e.name,position:e.position||'',action:'employee_deleted',type:'employee',amount:0,note:'Xodim va uning faol hisob yozuvlari o‘chirildi',description:`Xodim o‘chirildi. Faol hisobdan ${related.length} ta yozuv olib tashlandi.`});db.employees=db.employees.filter(x=>x.id!==id);db.transactions=db.transactions.filter(t=>t.employeeId!==id);closeModal('deleteEmployeeOverlay');if(detailEmployeeId===id){closeModal('detailOverlay');detailEmployeeId=null}if(currentEmployeeId===id)closeModal('transactionOverlay');saveDB();render();renderReports();renderHistory();showToast(`“${e.name}” ro‘yxatdan o‘chirildi.`)}
+
+function initials(name){return (name||'X').trim().split(/\s+/).slice(0,2).map(s=>s[0]||'').join('').toUpperCase()}
+function escapeHtml(s){return String(s??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
+function openEmployeeModal(id=null){editingEmployeeId=id;const e=id?db.employees.find(x=>x.id===id):null;$('employeeModalTitle').textContent=e?'Xodim ma’lumotini tahrirlash':'Yangi xodim';$('empName').value=e?.name||'';$('empPhone').value=e?.phone||'';$('empPosition').value=e?.position||'';$('empSalary').value=e?groupedNumber(e.salary):'';$('empNote').value=e?.note||'';openModal('employeeOverlay');setTimeout(()=>$('empName').focus(),50)}
+function saveEmployee(ev){ev.preventDefault();const name=$('empName').value.trim(),position=$('empPosition').value.trim(),salary=parseMoney($('empSalary').value);if(!name||!position||!Number.isFinite(salary)||salary<0){showToast('Ism, lavozim va oylik summasini to‘g‘ri kiriting.');return}if(editingEmployeeId){const e=db.employees.find(x=>x.id===editingEmployeeId);if(e){const before={name:e.name,position:e.position,salary:Number(e.salary)||0};if(salary!==before.salary){if(!Array.isArray(e.salaryHistory))e.salaryHistory=[{fromMonth:(e.createdAt||'0000-00').slice(0,7),amount:before.salary}];const effectiveMonth=isoDate(new Date()).slice(0,7);const same=e.salaryHistory.find(x=>x.fromMonth===effectiveMonth);if(same)same.amount=salary;else e.salaryHistory.push({fromMonth:effectiveMonth,amount:salary});e.salaryHistory.sort((a,b)=>a.fromMonth.localeCompare(b.fromMonth))}Object.assign(e,{name,phone:$('empPhone').value.trim(),position,salary,note:$('empNote').value.trim(),updatedAt:new Date().toISOString()});recordHistory({employeeId:e.id,employeeName:e.name,position:e.position,action:'employee_updated',type:'employee',amount:salary,oldAmount:before.salary,note:'Xodim ma’lumotlari yangilandi',description:`${before.name} → ${name}; lavozim: ${before.position||'—'} → ${position}; oylik: ${groupedNumber(before.salary)} → ${groupedNumber(salary)} so‘m`})}}else{const createdAt=new Date().toISOString();const e={id:uid(),name,phone:$('empPhone').value.trim(),position,salary,salaryHistory:[{fromMonth:createdAt.slice(0,7),amount:salary}],note:$('empNote').value.trim(),createdAt,updatedAt:createdAt};db.employees.push(e);recordHistory({employeeId:e.id,employeeName:e.name,position:e.position,action:'employee_added',type:'employee',amount:salary,note:'Yangi xodim ro‘yxatga qo‘shildi',description:`Lavozimi: ${position}; oyligi: ${groupedNumber(salary)} so‘m`})}saveDB();closeModal('employeeOverlay');render();renderReports();showToast('Xodim ma’lumoti saqlandi.')}
+function openTransactionModal(empId,txId=null){currentEmployeeId=empId;editingTransactionId=txId;const e=db.employees.find(x=>x.id===empId);if(!e)return;const tx=txId?db.transactions.find(x=>x.id===txId):null;$('transactionModalTitle').textContent=tx?'Yozuvni tahrirlash':'Hisobga yozuv qo‘shish';$('transactionEmployeeLabel').textContent=e.name;$('txType').value=tx?.type||'advance';$('txDate').value=tx?.date||isoDate(new Date());$('txAmount').value=tx?groupedNumber(tx.amount):'';$('txNote').value=tx?.note||'';openModal('transactionOverlay')}
+function saveTransaction(ev){ev.preventDefault();const amount=parseMoney($('txAmount').value),date=$('txDate').value,type=$('txType').value;if(!Number.isFinite(amount)||amount<=0||!date){showToast('Sana va summani to‘g‘ri kiriting.');return}const employee=db.employees.find(x=>x.id===currentEmployeeId);const item={employeeId:currentEmployeeId,type,date,month:date.slice(0,7),amount,note:$('txNote').value.trim()};if(editingTransactionId){const i=db.transactions.findIndex(x=>x.id===editingTransactionId);if(i>=0){const before={...db.transactions[i]};db.transactions[i]={...db.transactions[i],...item,updatedAt:new Date().toISOString()};recordHistory({employeeId:currentEmployeeId,employeeName:employee?.name||'Noma’lum xodim',position:employee?.position||'',action:'transaction_updated',type,amount,oldAmount:Number(before.amount)||0,oldType:before.type,transactionDate:date,note:item.note,description:`${transactionTypeText(before.type)} (${groupedNumber(before.amount)} so‘m) → ${transactionTypeText(type)} (${groupedNumber(amount)} so‘m)`})}}else{const tx={id:uid(),...item,createdAt:new Date().toISOString()};db.transactions.push(tx);recordHistory({transactionId:tx.id,employeeId:currentEmployeeId,employeeName:employee?.name||'Noma’lum xodim',position:employee?.position||'',action:'transaction_added',type,amount,transactionDate:date,note:item.note,description:item.note||transactionTypeText(type)})}saveDB();closeModal('transactionOverlay');render();renderReports();if(detailEmployeeId)renderDetail(detailEmployeeId);if($('historyPanel').style.display!=='none')renderHistory();showToast('Hisob yozuvi saqlandi.')}
+function openDetail(id){detailEmployeeId=id;renderDetail(id);openModal('detailOverlay')}
+function renderDetail(id){const e=db.employees.find(x=>x.id===id);if(!e)return;const c=calc(e);$('detailName').textContent=e.name;$('detailContact').textContent=[e.position,e.phone,e.note].filter(Boolean).join(' • ')||'Xodim hisob-kitobi';$('dSalary').textContent=money(c.salary);$('dAdvance').textContent=money(c.advance);$('dExpense').textContent=money(c.expense+c.penalty);$('dBalance').textContent=(c.balance<0?'− ':'')+money(Math.abs(c.balance));$('dBalance').style.color=c.balance>0?'var(--green)':c.balance<0?'var(--red)':'var(--ink)';$('detailAddTx').onclick=()=>openTransactionModal(id);$('detailEdit').onclick=()=>{closeModal('detailOverlay');openEmployeeModal(id)};$('detailDelete').onclick=()=>deleteEmployee(id);const list=$('historyList');const tx=[...c.tx].sort((a,b)=>b.date.localeCompare(a.date));if(!tx.length){list.innerHTML='<div class="empty" style="padding:26px"><strong>Bu oyda yozuv yo‘q</strong><div>Oylikdan olingan pul yoki xarajat kiritish uchun “Yozuv qo‘shish” tugmasini bosing.</div></div>';return}const labels={advance:'Oyligidan oldindan olgan pul (avans)',expense:'Xarajat — oylikdan',bonus:'Qo‘shimcha ish haqi',penalty:'Jarima / ushlanma'};list.innerHTML=tx.map(t=>{const positive=t.type==='bonus';return `<div class="histrow"><div class="histdate">${escapeHtml(t.date)}</div><div><div class="histlabel">${escapeHtml(t.note||labels[t.type])}</div><div class="histtype">${labels[t.type]}</div></div><div class="histamount ${positive?'positive':'negative'}">${positive?'+':'−'}${shortMoney(t.amount)}</div><div class="histactions"><button type="button" title="Tahrirlash" data-edit-tx="${t.id}">✎</button><button type="button" title="O‘chirish" data-delete-tx="${t.id}">×</button></div></div>`}).join('');list.querySelectorAll('[data-edit-tx]').forEach(b=>b.onclick=()=>openTransactionModal(id,b.dataset.editTx));list.querySelectorAll('[data-delete-tx]').forEach(b=>b.onclick=()=>deleteTransaction(b.dataset.deleteTx));} 
+function deleteTransaction(txId){const t=db.transactions.find(x=>x.id===txId);if(!t)return;if(!window.confirm('Ushbu hisob yozuvini o‘chirasizmi?'))return;const emp=db.employees.find(x=>x.id===t.employeeId);recordHistory({transactionId:t.id,employeeId:t.employeeId,employeeName:emp?.name||'Noma’lum xodim',position:emp?.position||'',action:'transaction_deleted',type:t.type,amount:Number(t.amount)||0,transactionDate:t.date,note:t.note||'',description:`O‘chirildi: ${transactionTypeText(t.type)} — ${groupedNumber(t.amount)} so‘m`});db.transactions=db.transactions.filter(x=>x.id!==txId);saveDB();render();renderReports();if(db.employees.some(x=>x.id===detailEmployeeId))renderDetail(detailEmployeeId);if($('historyPanel').style.display!=='none')renderHistory();showToast('Yozuv o‘chirildi.')}
+
+
+function historyWhen(h){
+ const d=h.timestamp?new Date(h.timestamp):new Date((h.transactionDate||h.date||'')+'T12:00:00');
+ if(Number.isNaN(d.getTime()))return formatDate(h.transactionDate||h.date||'');
+ return `${formatDate(isoDate(d))} · ${d.toLocaleTimeString('uz-UZ',{hour:'2-digit',minute:'2-digit'})}`;
+}
+function historyTypeLabel(h){
+ if(h.type==='employee')return 'Xodim ma’lumotlari';
+ return transactionTypeText(h.type);
+}
+function renderHistory(){
+ const q=($('historySearch')?.value||'').trim().toLocaleLowerCase('uz');
+ const typ=$('historyTypeFilter')?.value||'all';
+ const from=$('historyFrom')?.value||'';
+ const to=$('historyTo')?.value||'';
+ const list=(db.history||[]).filter(h=>{
+  const d=h.date||h.transactionDate||(h.timestamp||'').slice(0,10);
+  if(typ!=='all'&&h.type!==typ)return false;
+  if(from&&d<from)return false;
+  if(to&&d>to)return false;
+  const hay=[h.employeeName,h.position,h.description,h.note,actionText(h),historyTypeLabel(h)].join(' ').toLocaleLowerCase('uz');
+  return !q||hay.includes(q);
+ }).sort((a,b)=>String(b.timestamp||b.date||'').localeCompare(String(a.timestamp||a.date||'')));
+ $('historySummary').textContent=`${list.length.toLocaleString('uz-UZ')} ta amal ko‘rsatildi · jami ${(db.history||[]).length.toLocaleString('uz-UZ')} ta`;
+ $('auditRows').innerHTML=list.map(h=>{
+  const plus=h.type==='bonus';
+  const amount=Number(h.amount)||0;
+  const hasAmount=h.amount!==undefined&&h.amount!==null&&amount!==0;
+  const amountText=hasAmount?`${plus?'+':(h.type==='employee'?'':'−')}${money(Math.abs(amount))}`:'—';
+  const amountClass=plus?'positive':(h.type==='employee'?'':'negative');
+  const action=h.action==='transaction_deleted'?'delete':h.action==='transaction_added'?'moneyout':plus?'positive':'';
+  return `<tr><td class="audit-date">${escapeHtml(historyWhen(h))}</td><td><div class="audit-person">${escapeHtml(h.employeeName||'—')}</div><div class="audit-sub">${escapeHtml(h.position||'')}</div></td><td><span class="audit-action ${action}">${escapeHtml(actionText(h))}</span></td><td>${escapeHtml(h.description||h.note||historyTypeLabel(h))}</td><td class="audit-amount ${amountClass}">${escapeHtml(amountText)}</td></tr>`;
+ }).join('');
+ $('historyEmpty').style.display=list.length?'none':'';
+}
+function clearHistoryFilters(){['historySearch','historyFrom','historyTo'].forEach(id=>$(id).value='');$('historyTypeFilter').value='all';renderHistory()}
+function exportBackup(){
+ try{
+  const payload={app:'Xodimlar hisob-kitobi',version:1,exportedAt:new Date().toISOString(),data:db};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+  saveBlob(blob,`Xodimlar_zaxira_${isoDate(new Date())}.json`);
+  showToast('Zaxira nusxa yuklandi. Uni fleshkaga ham ko‘chirib qo‘ying.');
+ }catch(err){console.error(err);showToast('Zaxira nusxani tayyorlashda xatolik yuz berdi.');}
+}
+async function importBackup(){
+ const file=$('backupFile').files?.[0];
+ if(!file){showToast('Avval zaxira JSON faylini tanlang.');return}
+ try{
+  const parsed=JSON.parse(await file.text());
+  const restored=parsed?.data||parsed;
+  if(!restored||!Array.isArray(restored.employees)||!Array.isArray(restored.transactions))throw new Error('Fayl tuzilishi noto‘g‘ri');
+  if(!window.confirm('Hozirgi hisob-kitoblar zaxira faylidagi ma’lumotlar bilan almashtiriladi. Davom etasizmi?'))return;
+  db={employees:restored.employees,transactions:restored.transactions,history:Array.isArray(restored.history)?restored.history:[]};
+  forceReplaceNext=true;
+  db.transactions.forEach(t=>{if(!t.month&&t.date)t.month=String(t.date).slice(0,7)});
+  saveDB();closeModal('importOverlay');$('backupFile').value='';render();renderHistory();renderReports();
+  showToast(`${db.employees.length} ta xodim va ${db.transactions.length} ta hisob yozuvi tiklandi.`);
+ }catch(err){console.error(err);showToast('Zaxira faylini o‘qib bo‘lmadi. To‘g‘ri JSON nusxasini tanlang.');}
+}
+
+function formatDate(date){if(!date)return '—';const p=String(date).split('-');return p.length===3?`${p[2]}.${p[1]}.${p[0]}`:date}
+function renderReports(){const sel=$('reportEmployee');if(!sel)return;const previous=sel.value;const sorted=[...db.employees].sort((a,b)=>a.name.localeCompare(b.name,'uz'));sel.innerHTML='<option value="">Xodimni tanlang</option>'+sorted.map(e=>`<option value="${e.id}">${escapeHtml(e.name)} — ${escapeHtml(e.position||'Lavozim kiritilmagan')}</option>`).join('');if(sorted.some(e=>e.id===previous))sel.value=previous;else if(sorted.length)sel.value=sorted[0].id;const e=db.employees.find(x=>x.id===sel.value);if(!e){$('reportName').textContent='Xodim tanlanmagan';$('reportMeta').textContent='Hisobotni ko‘rish uchun avval xodim qo‘shing.';$('reportAvatar').textContent='—';$('reportRows').innerHTML='';$('reportEmpty').style.display='';['rSalary','rAdvance','rDeductions','rBonus','rBalance'].forEach(id=>$(id).textContent='0 so‘m');$('reportPeriod').textContent=month();return}const c=calc(e),period=month();$('reportAvatar').textContent=initials(e.name);$('reportName').textContent=e.name;$('reportMeta').textContent=[e.position,e.phone].filter(Boolean).join(' · ')||'Xodim hisoboti';$('reportPeriod').textContent=`Hisobot davri: ${period}`;$('printPeriod').textContent=`Hisobot davri: ${period} · Sana: ${formatDate(isoDate(new Date()))}`;$('rSalary').textContent=money(c.salary);$('rAdvance').textContent=money(c.advance);$('rDeductions').textContent=money(c.expense+c.penalty);$('rBonus').textContent=money(c.bonus);$('rBalance').textContent=(c.balance<0?'− ':'')+money(Math.abs(c.balance));$('rBalance').style.color=c.balance>0?'var(--green)':c.balance<0?'var(--red)':'var(--ink)';const labels={advance:'Oyligidan olgan pul / avans',expense:'Xarajat',bonus:'Qo‘shimcha ish haqi',penalty:'Jarima / ushlanma'};const tx=[...c.tx].sort((a,b)=>a.date.localeCompare(b.date)||String(a.createdAt||'').localeCompare(String(b.createdAt||'')));$('reportRows').innerHTML=tx.map((t,i)=>{const plus=t.type==='bonus';return `<tr><td>${i+1}</td><td>${formatDate(t.date)}</td><td>${labels[t.type]||'Boshqa'}</td><td>${escapeHtml(t.note||'—')}</td><td style="font-weight:800;color:${plus?'var(--green)':'var(--ink)'}">${plus?'+':'−'}${money(t.amount)}</td></tr>`}).join('');$('reportEmpty').style.display=tx.length?'none':'';$('reportFooter').textContent=`${e.name} · ${period} · Jami ${tx.length} ta yozuv. Formula: oylik + qo‘shimcha ish haqi − avans − xarajat − jarima. ${c.balance>0?'Korxona xodimga '+money(c.balance)+' berishi kerak.':c.balance<0?'Xodim '+money(Math.abs(c.balance))+' ortiqcha olgan.':'Hisob teng.'}`}
+function employeeReportRows(e){const c=calc(e);const rows=[['XODIM HISOBOTI'],['F.I.SH.',e.name],['Lavozimi',e.position||''],['Telefon',e.phone||''],['Hisobot oyi',month()],['Asosiy oylik',c.salary],['Oyligidan olgan pul',c.advance],['Xarajat',c.expense],['Jarima / ushlanma',c.penalty],['Qo‘shimcha ish haqi',c.bonus],['Yakuniy qoldiq',c.balance],[],['№','Sana','Yozuv turi','Izoh','Summa']];const names={advance:'Avans / oylikdan olgan pul',expense:'Xarajat',bonus:'Qo‘shimcha ish haqi',penalty:'Jarima / ushlanma'};[...c.tx].sort((a,b)=>a.date.localeCompare(b.date)).forEach((t,i)=>rows.push([i+1,formatDate(t.date),names[t.type]||'Boshqa',t.note||'',(t.type==='bonus'?1:-1)*(Number(t.amount)||0)]));return rows}
+
+// Excel XLSX eksporti: barcha kod kompyuterning o‘zida ishlaydi, internet yoki qo‘shimcha kutubxona kerak emas.
+function xEsc(v){return String(v??'').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;')}
+function xc(v,s=4){return {v,s}}
+function xn(v,s=5){return {v:Number(v)||0,s,k:'n'}}
+function excelSheetXml(spec){
+ const rows=spec.rows||[];let rowXml='';
+ rows.forEach((row,ri)=>{let cells='';(row||[]).forEach((item,ci)=>{if(item===null||item===undefined)return;const cell=(typeof item==='object'&&Object.prototype.hasOwnProperty.call(item,'v'))?item:xc(item);const ref=excelCol(ci+1)+(ri+1);const style=Number(cell.s)||0; if(cell.k==='n'||typeof cell.v==='number'){cells+=`<c r="${ref}" s="${style}"><v>${Number(cell.v)||0}</v></c>`}else{cells+=`<c r="${ref}" s="${style}" t="inlineStr"><is><t xml:space="preserve">${xEsc(cell.v)}</t></is></c>`}});rowXml+=`<row r="${ri+1}"${spec.rowHeights&&spec.rowHeights[ri+1]?` ht="${spec.rowHeights[ri+1]}" customHeight="1"`:''}>${cells}</row>`});
+ const maxCols=Math.max(1,...rows.map(r=>(r||[]).length));const maxRows=Math.max(1,rows.length);let cols='';(spec.widths||[]).forEach((w,i)=>{if(w)cols+=`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`});
+ const pane=spec.freezeRows?`<sheetViews><sheetView workbookViewId="0"><pane ySplit="${spec.freezeRows}" topLeftCell="A${spec.freezeRows+1}" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>`:'<sheetViews><sheetView workbookViewId="0"/></sheetViews>';
+ const filter=spec.filterRef?`<autoFilter ref="${spec.filterRef}"/>`:'';const merges=spec.merges&&spec.merges.length?`<mergeCells count="${spec.merges.length}">${spec.merges.map(r=>`<mergeCell ref="${r}"/>`).join('')}</mergeCells>`:'';
+ return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="A1:${excelCol(maxCols)}${maxRows}"/>${pane}<sheetFormatPr defaultRowHeight="21"/>${cols?`<cols>${cols}</cols>`:''}<sheetData>${rowXml}</sheetData>${filter}${merges}<pageMargins left="0.3" right="0.3" top="0.5" bottom="0.5" header="0.2" footer="0.2"/></worksheet>`
+}
+function excelCol(n){let s='';while(n){let r=(n-1)%26;s=String.fromCharCode(65+r)+s;n=Math.floor((n-1)/26)}return s}
+function excelStylesXml(){return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0&quot; so&apos;m&quot;;[Red]-#,##0&quot; so&apos;m&quot;;0&quot; so&apos;m&quot;"/></numFmts>
+<fonts count="4"><font><sz val="10"/><name val="Aptos"/><color rgb="FF243247"/></font><font><b/><sz val="17"/><name val="Aptos Display"/><color rgb="FFFFFFFF"/></font><font><b/><sz val="10"/><name val="Aptos"/><color rgb="FFFFFFFF"/></font><font><b/><sz val="10"/><name val="Aptos"/><color rgb="FF243247"/></font></fonts>
+<fills count="7"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF101827"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FF315FEA"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFEAF0FF"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE8F7F0"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFF0F0"/><bgColor indexed="64"/></patternFill></fill></fills>
+<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="hair"><color rgb="FFDCE3ED"/></left><right style="hair"><color rgb="FFDCE3ED"/></right><top/><bottom style="thin"><color rgb="FFDCE3ED"/></bottom><diagonal/></border></borders>
+<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+<cellXfs count="9">
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFill="1" applyFont="1"><alignment horizontal="left" vertical="center"/></xf>
+<xf numFmtId="0" fontId="0" fillId="4" borderId="0" xfId="0" applyFill="1"><alignment vertical="center"/></xf>
+<xf numFmtId="0" fontId="2" fillId="3" borderId="1" xfId="0" applyFill="1" applyFont="1" applyBorder="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1"><alignment vertical="center" wrapText="1"/></xf>
+<xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"><alignment horizontal="right" vertical="center"/></xf>
+<xf numFmtId="164" fontId="0" fillId="6" borderId="1" xfId="0" applyFill="1" applyNumberFormat="1" applyBorder="1"><alignment horizontal="right"/></xf>
+<xf numFmtId="164" fontId="0" fillId="5" borderId="1" xfId="0" applyFill="1" applyNumberFormat="1" applyBorder="1"><alignment horizontal="right"/></xf>
+<xf numFmtId="0" fontId="3" fillId="4" borderId="0" xfId="0" applyFill="1" applyFont="1"/>
+</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`}
+function crc32(data){let c=0xffffffff;for(let i=0;i<data.length;i++){c^=data[i];for(let j=0;j<8;j++)c=(c>>>1)^((c&1)?0xedb88320:0)}return (c^0xffffffff)>>>0}
+function zipStored(entries){const enc=new TextEncoder(),parts=[],central=[];let offset=0;const dosDate=33;entries.forEach(([name,content])=>{const nb=enc.encode(name),data=typeof content==='string'?enc.encode(content):content,crc=crc32(data),lh=new Uint8Array(30+nb.length+data.length),lv=new DataView(lh.buffer);lv.setUint32(0,0x04034b50,true);lv.setUint16(4,20,true);lv.setUint16(6,0,true);lv.setUint16(8,0,true);lv.setUint16(10,0,true);lv.setUint16(12,dosDate,true);lv.setUint32(14,crc,true);lv.setUint32(18,data.length,true);lv.setUint32(22,data.length,true);lv.setUint16(26,nb.length,true);lv.setUint16(28,0,true);lh.set(nb,30);lh.set(data,30+nb.length);parts.push(lh);
+ const ch=new Uint8Array(46+nb.length),cv=new DataView(ch.buffer);cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);cv.setUint16(8,0,true);cv.setUint16(10,0,true);cv.setUint16(12,0,true);cv.setUint16(14,dosDate,true);cv.setUint32(16,crc,true);cv.setUint32(20,data.length,true);cv.setUint32(24,data.length,true);cv.setUint16(28,nb.length,true);cv.setUint16(30,0,true);cv.setUint16(32,0,true);cv.setUint16(34,0,true);cv.setUint16(36,0,true);cv.setUint32(38,0,true);cv.setUint32(42,offset,true);ch.set(nb,46);central.push(ch);offset+=lh.length});const centralSize=central.reduce((n,p)=>n+p.length,0),end=new Uint8Array(22),dv=new DataView(end.buffer);dv.setUint32(0,0x06054b50,true);dv.setUint16(4,0,true);dv.setUint16(6,0,true);dv.setUint16(8,entries.length,true);dv.setUint16(10,entries.length,true);dv.setUint32(12,centralSize,true);dv.setUint32(16,offset,true);dv.setUint16(20,0,true);return new Blob([...parts,...central,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+function buildXlsx(sheets){const files=[];const sheetNames=sheets.map(s=>s.name);let content=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>`;sheets.forEach((s,i)=>content+=`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`);content+='</Types>';
+ files.push(['[Content_Types].xml',content]);files.push(['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>']);
+ let wb=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView/></bookViews><sheets>`;let rel=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">`;sheets.forEach((s,i)=>{wb+=`<sheet name="${xEsc(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`;rel+=`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`;files.push([`xl/worksheets/sheet${i+1}.xml`,excelSheetXml(s)])});wb+='</sheets></workbook>';rel+=`<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`;files.push(['xl/workbook.xml',wb]);files.push(['xl/_rels/workbook.xml.rels',rel]);files.push(['xl/styles.xml',excelStylesXml()]);files.push(['docProps/core.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>Xodimlar hisob-kitobi</dc:title><dc:creator>Xodimlar hisob-kitobi</dc:creator></cp:coreProperties>']);files.push(['docProps/app.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes"><Application>Xodimlar hisob-kitobi</Application></Properties>`]);return zipStored(files)}
+function saveBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+function createHeaderRow(labels){return labels.map(x=>xc(x,3))}
+function makeAllEmployeeWorkbook(){const per=db.employees.slice().sort((a,b)=>a.name.localeCompare(b.name,'uz')).map(e=>({e,c:calc(e)}));const sum=per.reduce((a,x)=>{a.salary+=x.c.salary;a.advance+=x.c.advance;a.expense+=x.c.expense;a.penalty+=x.c.penalty;a.bonus+=x.c.bonus;a.balance+=x.c.balance;return a},{salary:0,advance:0,expense:0,penalty:0,bonus:0,balance:0});const rows=[];rows.push([xc('XODIMLAR OYLIK HISOBOTI',1)]);rows.push([xc(`Hisobot davri: ${month()}  |  Yaratilgan: ${formatDate(isoDate(new Date()))}`,2)]);rows.push([]);rows.push([xc('XODIMLAR',8),xn(per.length,8),xc('OYLIK JAMI',8),xn(sum.salary,8),xc('AVANS JAMI',8),xn(sum.advance,8),xc('XARAJAT + JARIMA',8),xn(sum.expense+sum.penalty,8),xc('BERILADIGAN QOLDIQ',8),xn(per.filter(x=>x.c.balance>0).reduce((a,x)=>a+x.c.balance,0),8)]);rows.push([]);const head=['Xodim F.I.SH.','Lavozimi','Telefon','Asosiy oylik','Avans / olgan pul','Xarajat','Jarima','Qo‘shimcha haq','Yakuniy qoldiq','Holat'];rows.push(createHeaderRow(head));per.forEach(({e,c})=>rows.push([xc(e.name),xc(e.position||''),xc(e.phone||''),xn(c.salary),xn(c.advance),xn(c.expense),xn(c.penalty),xn(c.bonus),xn(c.balance,c.balance<0?6:7),xc(c.balance>0?'Korxona beradi':c.balance<0?'Xodim qarzda':'Hisob teng')]));rows.push([xc('JAMI',8),xc('',8),xc('',8),xn(sum.salary,8),xn(sum.advance,8),xn(sum.expense,8),xn(sum.penalty,8),xn(sum.bonus,8),xn(sum.balance,8),xc('',8)]);
+ const txRows=[[xc('TANLANGAN OY BO‘YICHA BARCHA HISOB AMALLARI',1)],[xc(`Davr: ${month()}  |  Avans, xarajat va jarimalar minus; qo‘shimcha haq plus.`,2)],[],createHeaderRow(['№','Sana','Xodim','Lavozimi','Amal turi','Izoh','Summa','Hisobga ta’siri'])];const tx=db.transactions.filter(t=>t.month===month()).slice().sort((a,b)=>a.date.localeCompare(b.date)||String(a.createdAt||'').localeCompare(String(b.createdAt||'')));tx.forEach((t,i)=>{const e=db.employees.find(x=>x.id===t.employeeId);const sign=t.type==='bonus'?1:-1;txRows.push([xn(i+1),xc(formatDate(t.date)),xc(e?.name||'Xodim ro‘yxatda yo‘q'),xc(e?.position||''),xc(transactionTypeText(t.type)),xc(t.note||''),xn(Number(t.amount)||0),xn((Number(t.amount)||0)*sign,sign<0?6:7)])});
+ const hRows=[[xc('AMALLAR TARIXI',1)],[xc('Xodim qo‘shish, tahrirlash, pul berish va o‘chirish bo‘yicha tarix yozuvlari.',2)],[],createHeaderRow(['№','Sana','Vaqt','Xodim','Lavozimi','Amal','Tafsilot','Summa'])];[...(db.history||[])].sort((a,b)=>String(a.timestamp||a.date||'').localeCompare(String(b.timestamp||b.date||''))).forEach((h,i)=>{const ts=h.timestamp?new Date(h.timestamp):null;const date=h.transactionDate||h.date||(ts&&!isNaN(ts)?isoDate(ts):'');const time=ts&&!isNaN(ts)?ts.toLocaleTimeString('uz-UZ',{hour:'2-digit',minute:'2-digit'}):'';hRows.push([xn(i+1),xc(formatDate(date)),xc(time),xc(h.employeeName||''),xc(h.position||''),xc(actionText(h)),xc(h.description||h.note||transactionTypeText(h.type)),h.amount==null?xc(''):xn(h.amount,h.amount<0?6:7)])});
+ return [{name:'Umumiy hisobot',rows,widths:[27,20,17,18,18,17,17,18,18,22],freezeRows:6,filterRef:`A6:J${Math.max(6,6+per.length)}`,merges:['A1:J1','A2:J2']},{name:'Oylik amallari',rows:txRows,widths:[8,14,28,20,32,34,19,21],freezeRows:4,filterRef:`A4:H${Math.max(4,4+tx.length)}`,merges:['A1:H1','A2:H2']},{name:'Tarix',rows:hRows,widths:[8,14,12,28,20,24,54,19],freezeRows:4,filterRef:`A4:H${Math.max(4,4+(db.history||[]).length)}`,merges:['A1:H1','A2:H2']}]
+}
+function makeSingleEmployeeWorkbook(e){const c=calc(e),period=month(),rows=[];rows.push([xc('XODIMNING OYLIK HISOBOTI',1)]);rows.push([xc(`${e.name}  |  ${e.position||'Lavozim ko‘rsatilmagan'}  |  ${period}`,2)]);rows.push([]);rows.push([xc('ASOSIY OYLIK',8),xn(c.salary,8),xc('OLGAN PULI',8),xn(c.advance,8),xc('XARAJAT',8),xn(c.expense,8),xc('JARIMA',8),xn(c.penalty,8),xc('QO‘SHIMCHA HAQ',8),xn(c.bonus,8)]);rows.push([xc('YAKUNIY QOLDIQ',8),xn(c.balance,c.balance<0?6:7),xc(c.balance>0?'Korxona berishi kerak':c.balance<0?'Xodim ortiqcha olgan':'Hisob teng',8)]);rows.push([]);rows.push(createHeaderRow(['№','Sana','Yozuv turi','Izoh','Summa','Hisobga ta’siri']));const types={advance:'Oyligidan olgan pul',expense:'Xarajat',bonus:'Qo‘shimcha ish haqi',penalty:'Jarima / ushlanma'};[...c.tx].sort((a,b)=>a.date.localeCompare(b.date)).forEach((t,i)=>{const sign=t.type==='bonus'?1:-1;rows.push([xn(i+1),xc(formatDate(t.date)),xc(types[t.type]||'Boshqa'),xc(t.note||''),xn(t.amount),xn((Number(t.amount)||0)*sign,sign<0?6:7)])});rows.push([]);rows.push([xc('Hisoblash formulasi: oylik + qo‘shimcha haq − avans − xarajat − jarima.',2)]);return [{name:'Xodim hisoboti',rows,widths:[10,16,32,44,20,22],freezeRows:7,filterRef:`A7:F${Math.max(7,7+c.tx.length)}`,merges:['A1:F1','A2:F2']}]
+}
+function safeFilePart(s){return String(s||'xodim').normalize('NFKD').replace(/[^a-z0-9_-]+/gi,'_').replace(/^_+|_+$/g,'').slice(0,55)||'xodim'}
+function exportEmployeeReport(){const e=db.employees.find(x=>x.id===$('reportEmployee').value);if(!e){showToast('Avval xodimni tanlang.');return}try{saveBlob(buildXlsx(makeSingleEmployeeWorkbook(e)),`Hisobot_${safeFilePart(e.name)}_${month()}.xlsx`);showToast('Xodimning Excel hisoboti tayyor.')}catch(err){console.error(err);showToast('Excel faylini yaratishda xatolik yuz berdi.') }}
+function exportCSV(){try{saveBlob(buildXlsx(makeAllEmployeeWorkbook()),`Xodimlar_hisoboti_${month()}.xlsx`);showToast('Excel hisoboti tayyor. Umumiy hisobot, oylik amallari va tarix ichida.')}catch(err){console.error(err);showToast('Excel faylini yaratishda xatolik yuz berdi.')}}
+function printEmployeeReport(){const e=db.employees.find(x=>x.id===$('reportEmployee').value);if(!e){showToast('Avval xodimni tanlang.');return}const c=calc(e),period=month();const w=window.open('','_blank');if(!w){showToast('Chop etish oynasini ochish uchun brauzer ruxsatini yoqing.');return}const tx=[...c.tx].sort((a,b)=>a.date.localeCompare(b.date));const labels={advance:'Oyligidan olgan pul / avans',expense:'Xarajat',bonus:'Qo‘shimcha ish haqi',penalty:'Jarima / ushlanma'};const lines=tx.map((t,i)=>`<tr><td>${i+1}</td><td>${escapeHtml(formatDate(t.date))}</td><td>${escapeHtml(labels[t.type]||'Boshqa')}</td><td>${escapeHtml(t.note||'—')}</td><td class="num ${t.type==='bonus'?'green':''}">${t.type==='bonus'?'+':'−'}${escapeHtml(money(t.amount))}</td></tr>`).join('');const status=c.balance>0?`Korxona xodimga ${money(c.balance)} berishi kerak`:c.balance<0?`Xodim ${money(Math.abs(c.balance))} ortiqcha olgan`:'Hisob teng';w.document.open();w.document.write(`<!doctype html><html lang="uz"><head><meta charset="utf-8"><title>${escapeHtml(e.name)} — ${period}</title><style>@page{size:A4 portrait;margin:12mm}*{box-sizing:border-box}body{font-family:Arial,sans-serif;color:#172235;margin:0;font-size:11px}.top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #244fc4;padding:0 0 14px}.brand{font-size:10px;color:#315feA;font-weight:bold;letter-spacing:1.5px}.title{font-size:21px;margin:5px 0 0}.sub{color:#66748b;margin-top:5px}.period{text-align:right;font-weight:bold}.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:15px 0}.card{border:1px solid #dce3ed;border-radius:7px;padding:9px}.card span{display:block;font-size:9px;color:#66748b;margin-bottom:7px}.card strong{font-size:12px}.section{font-size:12px;font-weight:bold;margin:17px 0 8px}table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid #dce3ed;vertical-align:top;overflow-wrap:anywhere}th{background:#eef2ff;color:#263b66;font-size:9px;text-transform:uppercase}td{font-size:10px}.num{text-align:right;font-weight:bold;white-space:nowrap}.green{color:#11845f}.summary{margin-top:14px;padding:10px 12px;background:#f2f6ff;border-left:4px solid #315fea;font-weight:bold}.signs{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:38px}.sign{border-top:1px solid #8692a5;padding-top:8px;color:#5d6879;font-size:10px}.foot{margin-top:16px;color:#7a8798;font-size:9px;display:flex;justify-content:space-between}@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body><div class="top"><div><div class="brand">XODIMLAR HISOB-KITOBI</div><div class="title">Oylik hisob-kitobi</div><div class="sub">${escapeHtml(e.name)} · ${escapeHtml(e.position||'Lavozim ko‘rsatilmagan')} · ${escapeHtml(e.phone||'')}</div></div><div class="period">HISOBOT OYI<br>${escapeHtml(period)}<div class="sub">Sana: ${escapeHtml(formatDate(isoDate(new Date())))}</div></div></div><div class="cards"><div class="card"><span>ASOSIY OYLIK</span><strong>${escapeHtml(money(c.salary))}</strong></div><div class="card"><span>OLGAN PULI</span><strong>${escapeHtml(money(c.advance))}</strong></div><div class="card"><span>XARAJAT + JARIMA</span><strong>${escapeHtml(money(c.expense+c.penalty))}</strong></div><div class="card"><span>QO‘SHIMCHA HAQ</span><strong>${escapeHtml(money(c.bonus))}</strong></div><div class="card"><span>YAKUNIY QOLDIQ</span><strong>${escapeHtml(money(c.balance))}</strong></div></div><div class="section">Oy davomida olingan pullar va barcha hisob yozuvlari</div><table><thead><tr><th style="width:5%">№</th><th style="width:14%">Sana</th><th style="width:28%">Yozuv turi</th><th>Izoh</th><th style="width:20%;text-align:right">Summa</th></tr></thead><tbody>${lines||'<tr><td colspan="5">Bu oyda qo‘shimcha yozuv kiritilmagan.</td></tr>'}</tbody></table><div class="summary">${escapeHtml(status)}. Hisoblash: asosiy oylik + qo‘shimcha ish haqi − oyligidan olgan pullari − xarajat − jarima.</div><div class="signs"><div class="sign">Xodim imzosi: __________________________</div><div class="sign">Mas’ul shaxs imzosi: ____________________</div></div><div class="foot"><span>Xodim hisob-kitobi · Bulut tizimi</span><span>${tx.length} ta yozuv · ${escapeHtml(period)}</span></div><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()}
+
+
+async function sendTelegramReport(text){
+ try{
+  const response=await fetch('/api/telegram',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});
+  const result=await response.json().catch(()=>({}));
+  if(response.status===401){sessionExpired();throw new Error('Sessiya tugagan. Qayta kiring.')}
+  if(!response.ok)throw new Error(result.error||'Telegramga yuborilmadi.');
+  showToast('Hisobot Telegramga yuborildi.');
+ }catch(error){console.error(error);showToast(error.message||'Telegramga yuborishda xatolik yuz berdi.');}
+}
+function sendEmployeeReportTelegram(){
+ const e=db.employees.find(x=>x.id===$('reportEmployee').value);if(!e){showToast('Avval xodimni tanlang.');return}
+ const c=calc(e),period=month();
+ const labels={advance:'Avans',expense:'Xarajat',bonus:'Qo‘shimcha haq',penalty:'Jarima / ushlanma'};
+ const lines=[...c.tx].sort((a,b)=>a.date.localeCompare(b.date)).slice(0,18).map(t=>`${formatDate(t.date)} · ${labels[t.type]||'Amal'} · ${money(t.amount)}${t.note?' · '+t.note:''}`);
+ const status=c.balance>0?`Korxona berishi kerak: ${money(c.balance)}`:c.balance<0?`Xodim ortiqcha olgan: ${money(Math.abs(c.balance))}`:'Hisob teng';
+ let message=`📊 XODIM OYLIK HISOBOTI
+
+👤 ${e.name}
+💼 ${e.position||'Lavozim ko‘rsatilmagan'}
+📅 Davr: ${period}
+
+Asosiy oylik: ${money(c.salary)}
+Oyligidan olgan pul: ${money(c.advance)}
+Xarajat: ${money(c.expense)}
+Jarima / ushlanma: ${money(c.penalty)}
+Qo‘shimcha haq: ${money(c.bonus)}
+
+💰 YAKUNIY QOLDIQ: ${money(c.balance)}
+${status}
+
+Hisob: oylik + qo‘shimcha haq − avans − xarajat − jarima.
+
+🧾 Yozuvlar (${c.tx.length} ta):
+${lines.join('\n')||'Bu oyda qo‘shimcha yozuv yo‘q.'}`;
+ if(c.tx.length>18)message+='\n… qolgan yozuvlar ilova ichida.';
+ sendTelegramReport(message.slice(0,3900));
+}
+function sendMonthlySummaryTelegram(){
+ const period=month();const rows=db.employees.map(e=>({e,c:calc(e)}));
+ const sum=rows.reduce((a,r)=>{a.salary+=r.c.salary;a.advance+=r.c.advance;a.deductions+=r.c.expense+r.c.penalty;a.bonus+=r.c.bonus;a.balance+=r.c.balance;return a},{salary:0,advance:0,deductions:0,bonus:0,balance:0});
+ const lines=rows.slice(0,24).map((r,i)=>`${i+1}. ${r.e.name}: ${money(r.c.balance)}`);
+ const message=`📊 UMUMIY OYLIK HISOBOTI\n📅 Davr: ${period}\n👥 Xodimlar: ${db.employees.length} ta\n\nOylik fondi: ${money(sum.salary)}\nOlingan avans: ${money(sum.advance)}\nXarajat + jarima: ${money(sum.deductions)}\nQo‘shimcha haq: ${money(sum.bonus)}\nYakuniy balans: ${money(sum.balance)}\n\nXODIMLAR KESIMIDA:\n${lines.join('\n')||'Xodimlar ro‘yxati bo‘sh.'}${rows.length>24?'\n… qolgan xodimlar ilovada.':''}`;
+ sendTelegramReport(message.slice(0,3900));
+}
+
+// Cloud release: ish haqi ma’lumotlari brauzerning doimiy xotirasiga yozilmaydi.
+let deferredInstallPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;$('installBtn').style.display='inline-flex'});
+window.addEventListener('appinstalled',()=>{$('installBtn').style.display='none';showToast('Ilova kompyuterga o‘rnatildi.')});
+async function installApp(){if(!deferredInstallPrompt){showToast('Chrome yoki Edge menyusidan “Ilovani o‘rnatish”ni tanlang.');return}deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;$('installBtn').style.display='none'}
+if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Offline rejim o‘rnatilmadi',e)))}
+
+$('monthPicker').addEventListener('change',()=>{render();renderReports();if(detailEmployeeId&&$('detailOverlay').classList.contains('show'))renderDetail(detailEmployeeId)});
+document.querySelectorAll('.money-input').forEach(input=>input.addEventListener('input',()=>formatMoneyInput(input)));
+document.querySelectorAll('.money-input').forEach(input=>input.addEventListener('blur',()=>{if(input.value)input.value=groupedNumber(parseMoney(input.value))}));
+$('backupFile').addEventListener('change',()=>{});
+window.addEventListener('error',event=>{console.error('Ilova xatosi:',event.error||event.message)});
+window.addEventListener('unhandledrejection',event=>{console.error('Ilova asinxron xatosi:',event.reason)});
+bootAuth();window.addEventListener('beforeunload',event=>{if(serverPending||serverBusy){event.preventDefault();event.returnValue='';}});
+</script>
+</body>
+</html>

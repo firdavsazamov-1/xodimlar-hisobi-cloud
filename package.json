@@ -1,0 +1,16 @@
+{
+  "name": "xodimlar-hisobi-cloud",
+  "version": "14.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Xodimlar oyligi va hisob-kitoblari uchun himoyalangan Netlify + Neon full-stack ilova",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "1.2.2"
+  },
+  "scripts": {
+    "build": "node scripts/build-check.mjs"
+  }
+}
