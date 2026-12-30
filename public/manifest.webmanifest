@@ -1,17 +1,27 @@
 {
   "id": "/",
-  "name": "Xodimlar Hisob-kitobi",
-  "short_name": "Xodimlar",
-  "description": "Xodimlar oyligi, avans va hisobotlarini himoyalangan bulutda boshqarish.",
+  "name": "NESTWOOD Xodimlar Hisob-kitobi",
+  "short_name": "NESTWOOD",
+  "description": "NESTWOOD xodimlarining oylik hisob-kitoblari va hisobotlari.",
   "lang": "uz-UZ",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#f3f6fc",
-  "theme_color": "#101b32",
+  "theme_color": "#101827",
   "icons": [
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }

@@ -29,6 +29,12 @@ export const handler = async (event) => {
     if (payload.history !== undefined && !Array.isArray(payload.history)) {
       return json(400, { error: 'Tarix ma’lumotlari tuzilishi noto‘g‘ri.' });
     }
+    if (payload.deletedEmployeeIds !== undefined && (!Array.isArray(payload.deletedEmployeeIds) || payload.deletedEmployeeIds.length > 50000)) {
+      return json(400, { error: 'O‘chirilgan xodimlar ro‘yxati noto‘g‘ri.' });
+    }
+    if (payload.historyClearedAt !== undefined && payload.historyClearedAt !== null && typeof payload.historyClearedAt !== 'string') {
+      return json(400, { error: 'Tarix tozalangan vaqti noto‘g‘ri.' });
+    }
     if (payload.employees.length > 10000 || payload.transactions.length > 250000 || (payload.history || []).length > 250000) {
       return json(413, { error: 'Ma’lumotlar hajmi ruxsat etilgan chegaradan oshdi.' });
     }
@@ -38,6 +44,8 @@ export const handler = async (event) => {
       employees: payload.employees,
       transactions: payload.transactions,
       history: Array.isArray(payload.history) ? payload.history : [],
+      deletedEmployeeIds: Array.isArray(payload.deletedEmployeeIds) ? [...new Set(payload.deletedEmployeeIds.map(String))] : [],
+      historyClearedAt: typeof payload.historyClearedAt === 'string' ? payload.historyClearedAt : null,
     });
 
     if (baseRevision === 0) {

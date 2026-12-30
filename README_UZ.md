@@ -1,4 +1,4 @@
-# Xodimlar Hisob-kitobi — Cloud V14
+# NESTWOOD Xodimlar Hisob-kitobi — Cloud V16
 
 Bu versiya eski LAN dasturining xodimlar, oylik, avans, xarajat, jarima, qo'shimcha haq, tarix, Excel, A4/PDF va JSON zaxira funksiyalarini saqlaydi. Saqlash qismi Netlify Functions + Neon PostgreSQL'ga o'tkazilgan.
 
@@ -10,7 +10,6 @@ Bu versiya eski LAN dasturining xodimlar, oylik, avans, xarajat, jarima, qo'shim
 - Xodimlarning shaxsiy ma’lumoti qurilma diskida doimiy saqlanmaydi; yagona asosiy nusxa bulut bazada turadi.
 - 8 ta noto'g'ri login urinishidan keyin 15 daqiqalik blok.
 - Bir nechta qurilma bir vaqtda o'zgartirish kiritganda `revision` orqali to'qnashuvni aniqlash.
-- Xodim bo'yicha Telegram hisobot va tanlangan oy uchun umumiy hisobot yuborish.
 - PWA: iPhone Home Screen va Android/Windows ilova sifatida o'rnatish.
 - Asosiy xodim/oylik amallari, tarix, Excel hisobot, A4/PDF va JSON zaxira mavjud.
 
@@ -19,7 +18,6 @@ Bu versiya eski LAN dasturining xodimlar, oylik, avans, xarajat, jarima, qo'shim
 - Frontend: `public/` (HTML/CSS/JS, Netlify static hosting)
 - Backend: `netlify/functions/` (serverless API)
 - Database: Neon PostgreSQL (`payroll_state` jadvalida amaldagi DB hujjati JSONB ko'rinishida)
-- Telegram: Bot API server tomonidan chaqiriladi; bot token frontendda bo'lmaydi.
 
 ## Deploy qilishdan oldin
 
@@ -66,10 +64,7 @@ Netlify project ichida `Project configuration` → `Environment variables` bo'li
 | `DATABASE_URL` | Neon'dan olgan PostgreSQL connection string |
 | `APP_ADMIN_PASSWORD` | O'zingiz tanlagan kamida 14 belgili kuchli parol |
 | `APP_SESSION_SECRET` | Tasodifiy 64+ belgili sirli qiymat |
-| `TELEGRAM_BOT_TOKEN` | BotFather bergan bot tokeni |
-| `TELEGRAM_CHAT_ID` | Hisobot boradigan Telegram chat/guruh ID'si |
 
-`TELEGRAM_BOT_TOKEN` va `TELEGRAM_CHAT_ID` ni hozircha Telegram tayyor bo'lmasa keyin qo'shishingiz mumkin. Bu qiymatlarni hech qachon `public/` ichiga yoki GitHub kodiga yozmang.
 
 PowerShell'da `APP_SESSION_SECRET` yaratish uchun:
 
@@ -98,16 +93,7 @@ Environment Variables o'zgarganidan keyin Netlify'da yangi deploy/redeploy qilin
 
 **Muhim:** eski papkani va JSON zaxirani yangi bulut bazadagi ma'lumotni tekshirguncha o'chirmang. Import qilingan ma'lumotlar yangi Neon bazasiga yoziladi.
 
-## Qadam 7 — Telegram hisobot
 
-1. Telegram'da `@BotFather` orqali yangi bot yarating va token oling.
-2. Botni hisobot yuboriladigan yopiq guruhga qo'shing. Zarur bo'lsa, xabar yuborish ruxsatini bering.
-3. Guruh yoki shaxsiy chat ID'sini aniqlash uchun Windows'da `GET_TELEGRAM_CHAT_ID.ps1` faylini PowerShell orqali ishga tushiring. Bot tokenini so'rasa kiriting; u oynada ochiq ko'rsatilmaydi. Avval botga `/start` yuboring yoki bot guruhga qo'shilgan bo'lsa guruhda yangi xabar yozing. Skript chiqargan kerakli `ChatID` ni oling.
-4. Netlify Environment Variables'ga `TELEGRAM_BOT_TOKEN` va `TELEGRAM_CHAT_ID` ni kiriting.
-5. Netlify'da redeploy qiling.
-6. Ilovada `Hisobotlar` bo'limidan xodimni tanlab `Telegram` tugmasini bosing. Yoki yuqoridagi `TG umumiy hisobot` orqali tanlangan oy xulosasini yuboring.
-
-Bot faqat `TELEGRAM_CHAT_ID` ichida ko'rsatilgan chatga yuboradi. Bot tokeni serverda qoladi. Xodim ma'lumotlari maxfiy bo'lgani uchun `TELEGRAM_CHAT_ID` sifatida faqat yopiq, ruxsatli chat/guruhni tanlang.
 
 ## Hisoblash formulasi
 
@@ -126,14 +112,24 @@ Bot faqat `TELEGRAM_CHAT_ID` ichida ko'rsatilgan chatga yuboradi. Bot tokeni ser
 - [ ] Avans, xarajat, jarima va qo'shimcha haq saqlanadi.
 - [ ] Kompyuterda kiritilgan o'zgarish telefonda chiqadi.
 - [ ] Telefonda kiritilgan o'zgarish kompyuterda chiqadi.
-- [ ] Excel va A4/PDF hisobot yaratiladi.
+- [ ] Umumiy PDF yuklanadi; unda barcha xodimlar ro‘yxati va har biriga alohida sahifa bor.
+- [ ] Alohida xodim PDF yuklanadi va A4 chop etish oynasi ochiladi.
+- [ ] Tarixni butunlay tozalash va xodimni o‘chirish barcha qurilmalarda sinxronlanadi.
 - [ ] JSON backup eksport/import ishlaydi.
-- [ ] Telegram xodim hisobotini yuboradi.
 
 ## Hozircha cheklovlar
 
 - Ilova internetga ulangan holda ishlashi kerak. Internet uzilib qolsa, kiritilgan, hali bulutga yuborilmagan o‘zgarishlar ochiq sahifadagi xotirada qoladi; sahifani yopmang va `BULUTGA SAQLANDI` holati qaytishini kuting.
 
 - Bu release bitta administrator login/parolini ishlatadi; alohida xodim rollari va har bir foydalanuvchiga alohida login keyingi bosqichda qo'shilishi mumkin.
-- Telegram hisobotlari hozircha matn ko'rinishida yuboriladi; XLSX/PDF faylni bevosita Telegramga yuborish alohida attachment funksiyasi sifatida keyin qo'shiladi.
 - Netlify/Neon akkauntlari foydalanuvchiga tegishli bo'lishi kerak. Bu muhitda akkauntga login qilinmagani sabab haqiqiy domen va bulut bazani men yaratmadim.
+
+
+## NESTWOOD Cloud V16 upgrade
+- Mobil, planshet va desktop uchun responsive kartochka-jadvallar.
+- NESTWOOD wordmark va 3D/liquid-glass ko‘rinish.
+- Tarixni tozalash alohida tasdiq bilan bajariladi; filtrni tiklash tarixni o‘chirmaydi.
+- Xodim o‘chirilganda xodim, uning hisob yozuvlari va unga bog‘langan tarix yozuvlari tozalanadi. O‘chirish identifikatori sinxronlashda saqlanadi.
+- Umumiy A4/PDF chop etish: avval umumiy jadval, keyingi sahifalarda har bir xodimning alohida batafsil hisoboti. Alohida xodim PDF ham mavjud.
+
+“Umumiy PDF yuklash” va “Xodim PDF yuklash” tugmalari PDF faylini bevosita yuklaydi. “Umumiy chop etish” va “Xodim chop etish” tugmalari A4 chop etish oynasini ochadi; printer yoki “Save as PDF”ni tanlang. iPhone’da chop etish oynasidagi Share menyusi orqali Files’ga saqlash mumkin.
