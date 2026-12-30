@@ -40,10 +40,11 @@
   force = true
 
 [[redirects]]
-  from = "/api/telegram"
-  to = "/.netlify/functions/telegram"
+  from = "/api/report-pdf"
+  to = "/.netlify/functions/report-pdf"
   status = 200
   force = true
+
 
 [[headers]]
   for = "/*"

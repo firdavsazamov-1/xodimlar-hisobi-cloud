@@ -1,14 +1,15 @@
 {
   "name": "xodimlar-hisobi-cloud",
-  "version": "14.0.0",
+  "version": "16.0.0",
   "private": true,
   "type": "module",
-  "description": "Xodimlar oyligi va hisob-kitoblari uchun himoyalangan Netlify + Neon full-stack ilova",
+  "description": "NESTWOOD xodimlar oylik hisob-kitobi uchun himoyalangan Netlify + Neon full-stack ilova",
   "engines": {
     "node": ">=20"
   },
   "dependencies": {
-    "@neondatabase/serverless": "1.2.2"
+    "@neondatabase/serverless": "1.2.2",
+    "pdfkit": "0.21.0"
   },
   "scripts": {
     "build": "node scripts/build-check.mjs"

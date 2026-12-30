@@ -16,7 +16,7 @@ const requiredFiles = [
   'netlify/functions/session.mjs',
   'netlify/functions/state.mjs',
   'netlify/functions/status.mjs',
-  'netlify/functions/telegram.mjs',
+  'netlify/functions/report-pdf.mjs',
 ];
 
 for (const file of requiredFiles) {
@@ -30,6 +30,10 @@ for (const file of requiredFiles) {
 const html = await readFile(path.join(root, 'public/index.html'), 'utf8');
 if (!html.includes('/api/state') || !html.includes('bootAuth()')) {
   throw new Error('Build check: frontend server API yoki autentifikatsiya boshlanishi topilmadi.');
+}
+
+if (/telegram|sendMonthlySummaryTelegram|sendEmployeeReportTelegram|sendTelegramReport/i.test(html)) {
+  throw new Error('Build check: Telegram kodi yoki tugmasi hali ham mavjud.');
 }
 
 const inlineScripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
